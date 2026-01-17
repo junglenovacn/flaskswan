@@ -1,0 +1,30 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}{{ product.name }} - {{ contact.company_name if contact else '企业网站' }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ product.name }}</h1>
+        <hr>
+        <p class="text-muted">分类：{{ product.category }}</p>
+        <p class="text-success fw-bold h3">¥{{ product.price }}</p>
+        <hr>
+        <div class="content">
+            <h3>产品详情</h3>
+            <p>{{ product.description }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">产品信息</h5>
+                <p><strong>产品名称：</strong>{{ product.name }}</p>
+                <p><strong>价格：</strong><span class="text-success fw-bold">¥{{ product.price }}</span></p>
+                <p><strong>分类：</strong>{{ product.category }}</p>
+                <a href="{{ url_for('frontend.products') }}" class="btn btn-primary w-100">查看更多产品</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

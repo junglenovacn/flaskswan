@@ -1,0 +1,51 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}产品管理 - 后台管理{% endblock %}}}
+
+{% block page_title %}产品管理{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <a href="{{ url_for('admin.add_product') }}" class="btn btn-success">添加产品</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>名称</th>
+            <th>价格</th>
+            <th>分类</th>
+            <th>状态</th>
+            <th>创建时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>¥{{ product.price }}</td>
+            <td>{{ product.category or '-' }}</td>
+            <td>
+                <span class="badge bg-{{ 'success' if product.is_active else 'danger' }}">
+                    {{ '上架' if product.is_active else '下架' }}
+                </span>
+            </td>
+            <td>{{ product.created_at.strftime('%Y-%m-%d') }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_product', product_id=product.id) }}" class="btn btn-sm btn-primary">编辑</a>
+                <form method="POST" action="{{ url_for('admin.delete_product', product_id=product.id) }}" style="display: inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('确定要删除这个产品吗？')">删除</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7" class="text-center">暂无产品</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

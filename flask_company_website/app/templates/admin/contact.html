@@ -1,0 +1,35 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}联系信息 - 后台管理{% endblock %}}
+
+{% block page_title %}联系信息{% endblock %}
+
+{% block content %}
+<form method="POST">
+    <div class="mb-3">
+        <label for="company_name" class="form-label">公司名称</label>
+        <input type="text" class="form-control" id="company_name" name="company_name" value="{{ contact.company_name if contact else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="address" class="form-label">地址</label>
+        <input type="text" class="form-control" id="address" name="address" value="{{ contact.address if contact else '' }}">
+    </div>
+    <div class="mb-3">
+        <label for="phone" class="form-label">电话</label>
+        <input type="text" class="form-control" id="phone" name="phone" value="{{ contact.phone if contact else '' }}">
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">邮箱</label>
+        <input type="email" class="form-control" id="email" name="email" value="{{ contact.email if contact else '' }}">
+    </div>
+    <div class="mb-3">
+        <label for="website" class="form-label">网站</label>
+        <input type="text" class="form-control" id="website" name="website" value="{{ contact.website if contact else '' }}">
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">公司简介</label>
+        <textarea class="form-control" id="description" name="description" rows="5">{{ contact.description if contact else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">保存</button>
+</form>
+{% endblock %}

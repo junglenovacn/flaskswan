@@ -1,0 +1,76 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}首页 - {{ contact.company_name if contact else '企业网站' }}{% endblock %}
+
+{% block content %}
+<section class="jumbotron text-center bg-light py-5 mb-4">
+    <div class="container">
+        <h1 class="display-4">欢迎来到 {{ contact.company_name if contact else '企业网站' }}</h1>
+        <p class="lead">{{ contact.description if contact else '致力于为客户提供最优质的产品和服务' }}</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('frontend.products') }}" role="button">查看产品</a>
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="text-center mb-4">推荐产品</h2>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description[:100] }}...</p>
+                    <p class="text-success fw-bold">¥{{ product.price }}</p>
+                    <a href="{{ url_for('frontend.product_detail', product_id=product.id) }}" class="btn btn-primary">查看详情</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% if products %}
+    <div class="text-center">
+        <a href="{{ url_for('frontend.products') }}" class="btn btn-outline-primary">查看全部产品</a>
+    </div>
+    {% endif %}
+</section>
+
+<section class="mb-5">
+    <h2 class="text-center mb-4">最新动态</h2>
+    <div class="row">
+        {% for news_item in news_list %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ news_item.title }}</h5>
+                    <p class="card-text text-muted small">{{ news_item.published_date.strftime('%Y-%m-%d') }}</p>
+                    <p class="card-text">{{ news_item.summary[:100] if news_item.summary else news_item.content[:100] }}...</p>
+                    <a href="{{ url_for('frontend.news_detail', news_id=news_item.id) }}" class="btn btn-sm btn-outline-primary">阅读更多</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% if news_list %}
+    <div class="text-center">
+        <a href="{{ url_for('frontend.news') }}" class="btn btn-outline-primary">查看全部新闻</a>
+    </div>
+    {% endif %}
+</section>
+
+<section class="mb-5 bg-light py-4 rounded">
+    <h2 class="text-center mb-4">联系我们</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <p><strong>地址：</strong>{{ contact.address if contact else '暂无地址信息' }}</p>
+            <p><strong>电话：</strong>{{ contact.phone if contact else '暂无电话信息' }}</p>
+            <p><strong>邮箱：</strong>{{ contact.email if contact else '暂无邮箱信息' }}</p>
+            <p><strong>网站：</strong>{{ contact.website if contact else '暂无网站信息' }}</p>
+        </div>
+        <div class="col-md-6">
+            <div class="map-container" style="height: 200px; background-color: #e9ecef; border-radius: 4px;">
+                <p class="text-center pt-5">地图区域</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
