@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+    <h1>产品管理</h1>
+    <a href="{{ url_for('admin.add_product') }}" class="btn">添加产品</a>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>描述</th>
+                <th>价格</th>
+                <th>图片</th>
+                <th>分类</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product['id'] }}</td>
+                    <td>{{ product['name'] }}</td>
+                    <td>{{ product['description'] }}</td>
+                    <td>{{ product['price'] }}</td>
+                    <td>{{ product['image'] }}</td>
+                    <td>{{ product['category_name'] }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.edit_product', id=product['id']) }}" class="btn btn-sm">编辑</a>
+                        <a href="{{ url_for('admin.delete_product', id=product['id']) }}" class="btn btn-sm btn-danger" onclick="return confirm('确定要删除吗？')">删除</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

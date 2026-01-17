@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+    <h1>留言管理</h1>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>邮箱</th>
+                <th>主题</th>
+                <th>留言</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+                <tr>
+                    <td>{{ contact['id'] }}</td>
+                    <td>{{ contact['name'] }}</td>
+                    <td>{{ contact['email'] }}</td>
+                    <td>{{ contact['subject'] }}</td>
+                    <td>{{ contact['message'] }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.delete_contact', id=contact['id']) }}" class="btn btn-sm btn-danger" onclick="return confirm('确定要删除吗？')">删除</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+    <h1>编辑分类</h1>
+    <form method="post" class="admin-form">
+        <div class="form-group">
+            <label for="name">名称：</label>
+            <input type="text" id="name" name="name" value="{{ category['name'] }}" required>
+        </div>
+        <div class="form-group">
+            <label for="description">描述：</label>
+            <textarea id="description" name="description" rows="3">{{ category['description'] }}</textarea>
+        </div>
+        <button type="submit" class="btn">提交</button>
+    </form>
+{% endblock %}
