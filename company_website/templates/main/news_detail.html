@@ -1,0 +1,29 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ news.title }}{% endblock %}
+
+{% block content %}
+<section class="news-detail-section">
+    <div class="container">
+        <a href="{{ url_for('main.news') }}" class="btn btn-secondary">返回新闻列表</a>
+        
+        <article class="news-detail">
+            <h1>{{ news.title }}</h1>
+            <div class="news-meta">
+                <p>发布时间: {{ news.created }}</p>
+                {% if news.username %}
+                <p>作者: {{ news.username }}</p>
+                {% endif %}
+            </div>
+            {% if news.image %}
+            <div class="news-image">
+                <img src="{{ news.image }}" alt="{{ news.title }}">
+            </div>
+            {% endif %}
+            <div class="news-body">
+                {{ news.content|nl2br }}
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}
