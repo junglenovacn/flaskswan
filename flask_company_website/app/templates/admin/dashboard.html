@@ -1,0 +1,52 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}仪表盘 - 后台管理{% endblock %}
+
+{% block page_title %}仪表盘{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">产品数量</h5>
+                <h2 class="display-4">{{ product_count }}</h2>
+                <a href="{{ url_for('admin.products') }}" class="card-link text-white">查看详情</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">新闻数量</h5>
+                <h2 class="display-4">{{ news_count }}</h2>
+                <a href="{{ url_for('admin.news_list') }}" class="card-link text-white">查看详情</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">用户数量</h5>
+                <h2 class="display-4">{{ user_count }}</h2>
+                <a href="#" class="card-link text-white">查看详情</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">系统信息</h5>
+            </div>
+            <div class="card-body">
+                <p>欢迎使用企业网站管理系统</p>
+                <p>当前用户：{{ current_user.username }}</p>
+                <p>登录时间：{{ current_user.created_at.strftime('%Y-%m-%d %H:%M:%S') if current_user.created_at else '未知' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

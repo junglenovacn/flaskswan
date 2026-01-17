@@ -1,0 +1,28 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}{{ '编辑新闻' if news else '添加新闻' }} - 后台管理{% endblock %}}
+
+{% block page_title %}{{ '编辑新闻' if news else '添加新闻' }}{% endblock %}
+
+{% block content %}
+<form method="POST">
+    <div class="mb-3">
+        <label for="title" class="form-label">标题</label>
+        <input type="text" class="form-control" id="title" name="title" value="{{ news.title if news else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="summary" class="form-label">摘要</label>
+        <textarea class="form-control" id="summary" name="summary" rows="3">{{ news.summary if news else '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label for="content" class="form-label">内容</label>
+        <textarea class="form-control" id="content" name="content" rows="10" required>{{ news.content if news else '' }}</textarea>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="is_published" name="is_published" {% if not news or news.is_published %}checked{% endif %}>
+        <label class="form-check-label" for="is_published">发布</label>
+    </div>
+    <button type="submit" class="btn btn-primary">保存</button>
+    <a href="{{ url_for('admin.news_list') }}" class="btn btn-secondary">取消</a>
+</form>
+{% endblock %}

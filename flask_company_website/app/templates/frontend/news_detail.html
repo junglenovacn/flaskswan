@@ -1,0 +1,19 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}{{ news.title }} - {{ contact.company_name if contact else '企业网站' }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>{{ news.title }}</h1>
+        <hr>
+        <p class="text-muted">{{ news.published_date.strftime('%Y-%m-%d %H:%M') }}</p>
+        <hr>
+        <div class="content">
+            {{ news.content }}
+        </div>
+        <hr>
+        <a href="{{ url_for('frontend.news') }}" class="btn btn-primary">返回新闻列表</a>
+    </div>
+</div>
+{% endblock %}

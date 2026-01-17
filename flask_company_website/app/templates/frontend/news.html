@@ -1,0 +1,26 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}新闻动态 - {{ contact.company_name if contact else '企业网站' }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">新闻动态</h1>
+
+{% for news_item in news_list %}
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">{{ news_item.title }}</h5>
+        <p class="card-text text-muted small">{{ news_item.published_date.strftime('%Y-%m-%d %H:%M') }}</p>
+        {% if news_item.summary %}
+        <p class="card-text">{{ news_item.summary }}</p>
+        {% else %}
+        <p class="card-text">{{ news_item.content[:200] }}...</p>
+        {% endif %}
+        <a href="{{ url_for('frontend.news_detail', news_id=news_item.id) }}" class="btn btn-primary">阅读全文</a>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info" role="alert">
+    暂无新闻
+</div>
+{% endfor %}
+{% endblock %}
