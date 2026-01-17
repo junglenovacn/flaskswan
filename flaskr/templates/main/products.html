@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>产品展示</h1>
+    <div class="categories">
+        <a href="{{ url_for('main.products') }}" class="category-btn{% if not request.args.get('category_id') %} active{% endif %}">全部产品</a>
+        {% for category in categories %}
+            <a href="{{ url_for('main.products', category_id=category['id']) }}" class="category-btn{% if request.args.get('category_id')|int == category['id'] %} active{% endif %}">{{ category['name'] }}</a>
+        {% endfor %}
+    </div>
+    <div class="products">
+        {% for product in products %}
+            <div class="product-card">
+                <img src="{{ url_for('static', filename='images/' + product['image']) }}" alt="{{ product['name'] }}">
+                <h2>{{ product['name'] }}</h2>
+                <p>{{ product['description'] }}</p>
+                <p class="price">¥{{ product['price'] }}</p>
+                <p class="category">分类：{{ product['category_name'] }}</p>
+                <a href="{{ url_for('main.product_detail', id=product['id']) }}" class="btn">查看详情</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

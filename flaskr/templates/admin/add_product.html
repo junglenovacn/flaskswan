@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+    <h1>添加产品</h1>
+    <form method="post" class="admin-form">
+        <div class="form-group">
+            <label for="name">名称：</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="description">描述：</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="price">价格：</label>
+            <input type="number" id="price" name="price" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label for="image">图片：</label>
+            <input type="text" id="image" name="image" placeholder="例如: product.jpg">
+        </div>
+        <div class="form-group">
+            <label for="category_id">分类：</label>
+            <select id="category_id" name="category_id" required>
+                {% for category in categories %}
+                    <option value="{{ category['id'] }}">{{ category['name'] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn">提交</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="admin-header">
+        <nav>
+            <div class="logo">后台管理</div>
+            <ul>
+                <li><a href="{{ url_for('admin.index') }}">首页</a></li>
+                <li><a href="{{ url_for('admin.products') }}">产品管理</a></li>
+                <li><a href="{{ url_for('admin.categories') }}">分类管理</a></li>
+                <li><a href="{{ url_for('admin.contacts') }}">留言管理</a></li>
+                <li><a href="{{ url_for('admin.about') }}">关于我们</a></li>
+                <li><a href="{{ url_for('admin.logout') }}">退出登录</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="admin-main">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
