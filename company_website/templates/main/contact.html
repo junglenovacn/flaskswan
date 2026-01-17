@@ -1,0 +1,61 @@
+{% extends "main/base.html" %}
+
+{% block title %}联系我们{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="container">
+        <h1>联系我们</h1>
+        
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>联系方式</h2>
+                <div class="info-item">
+                    <h3>地址</h3>
+                    <p>中国某省某市某区某街道123号</p>
+                </div>
+                <div class="info-item">
+                    <h3>电话</h3>
+                    <p>+86 123 4567 8900</p>
+                </div>
+                <div class="info-item">
+                    <h3>邮箱</h3>
+                    <p>info@company.com</p>
+                </div>
+                <div class="info-item">
+                    <h3>工作时间</h3>
+                    <p>周一至周五: 9:00 - 18:00</p>
+                    <p>周六至周日: 休息</p>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h2>发送留言</h2>
+                <form method="post">
+                    <div class="form-group">
+                        <label for="name">姓名 *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">邮箱 *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">电话</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">主题</label>
+                        <input type="text" id="subject" name="subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="content">留言内容 *</label>
+                        <textarea id="content" name="content" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">发送留言</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

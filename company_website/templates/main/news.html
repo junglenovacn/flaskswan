@@ -1,0 +1,28 @@
+{% extends "main/base.html" %}
+
+{% block title %}新闻动态{% endblock %}
+
+{% block content %}
+<section class="news-section">
+    <div class="container">
+        <h1>新闻动态</h1>
+        
+        <div class="news-list">
+            {% for news in news_list %}
+            <div class="news-item">
+                <div class="news-content">
+                    <h2>{{ news.title }}</h2>
+                    <p class="summary">{{ news.summary if news.summary else news.content[:200] }}</p>
+                    <p class="date">发布时间: {{ news.created }}</p>
+                    <a href="{{ url_for('main.news_detail', id=news.id) }}" class="btn btn-secondary">阅读更多</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if not news_list %}
+        <p class="no-data">暂无新闻</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

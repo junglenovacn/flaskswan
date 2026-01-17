@@ -1,0 +1,34 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="product-detail-section">
+    <div class="container">
+        <a href="{{ url_for('main.products') }}" class="btn btn-secondary">返回产品列表</a>
+        
+        <div class="product-detail">
+            <div class="product-image">
+                {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="placeholder-image">暂无图片</div>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <h1>{{ product.name }}</h1>
+                <p class="category">分类: {{ product.category }}</p>
+                <p class="price">¥{{ product.price }}</p>
+                <div class="description">
+                    <h3>产品描述</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+                <div class="product-meta">
+                    <p>创建时间: {{ product.created }}</p>
+                    <p>更新时间: {{ product.updated }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

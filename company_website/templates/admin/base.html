@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} - 管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>管理系统</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-item">仪表盘</a>
+                <a href="{{ url_for('admin.products') }}" class="nav-item">产品管理</a>
+                <a href="{{ url_for('admin.news') }}" class="nav-item">新闻管理</a>
+                <a href="{{ url_for('admin.messages') }}" class="nav-item">留言管理</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-item">退出登录</a>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>{% block header %}{% endblock %}</h1>
+                <div class="user-info">
+                    <span>{{ g.user.username }}</span>
+                </div>
+            </header>
+
+            {% for message in get_flashed_messages() %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

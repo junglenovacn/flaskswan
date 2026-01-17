@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+
+{% block title %}新闻管理{% endblock %}
+
+{% block header %}新闻管理{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <a href="{{ url_for('admin.create_news') }}" class="btn btn-primary">添加新闻</a>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>标题</th>
+            <th>作者</th>
+            <th>创建时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for news in news_list %}
+        <tr>
+            <td>{{ news.id }}</td>
+            <td>{{ news.title }}</td>
+            <td>{{ news.username if news.username else '-' }}</td>
+            <td>{{ news.created }}</td>
+            <td>
+                <a href="{{ url_for('admin.update_news', id=news.id) }}" class="btn btn-small">编辑</a>
+                <form method="post" action="{{ url_for('admin.delete_news', id=news.id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('确定要删除吗？')">删除</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if not news_list %}
+<p class="no-data">暂无新闻</p>
+{% endif %}
+{% endblock %}

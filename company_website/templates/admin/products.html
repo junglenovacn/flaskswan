@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+
+{% block title %}产品管理{% endblock %}
+
+{% block header %}产品管理{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <a href="{{ url_for('admin.create_product') }}" class="btn btn-primary">添加产品</a>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>名称</th>
+            <th>分类</th>
+            <th>价格</th>
+            <th>创建时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category if product.category else '-' }}</td>
+            <td>¥{{ product.price }}</td>
+            <td>{{ product.created }}</td>
+            <td>
+                <a href="{{ url_for('admin.update_product', id=product.id) }}" class="btn btn-small">编辑</a>
+                <form method="post" action="{{ url_for('admin.delete_product', id=product.id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('确定要删除吗？')">删除</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if not products %}
+<p class="no-data">暂无产品</p>
+{% endif %}
+{% endblock %}

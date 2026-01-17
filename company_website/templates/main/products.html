@@ -1,0 +1,43 @@
+{% extends "main/base.html" %}
+
+{% block title %}产品中心{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+        <h1>产品中心</h1>
+        
+        <div class="category-filter">
+            <a href="{{ url_for('main.products') }}" class="btn {% if not current_category %}btn-primary{% else %}btn-secondary{% endif %}">全部</a>
+            {% for cat in categories %}
+            <a href="{{ url_for('main.products', category=cat.category) }}" class="btn {% if current_category == cat.category %}btn-primary{% else %}btn-secondary{% endif %}">{{ cat.category }}</a>
+            {% endfor %}
+        </div>
+        
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div class="placeholder-image">暂无图片</div>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description[:100] }}...</p>
+                    <p class="category">分类: {{ product.category }}</p>
+                    <p class="price">¥{{ product.price }}</p>
+                    <a href="{{ url_for('main.product_detail', id=product.id) }}" class="btn btn-secondary">查看详情</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if not products %}
+        <p class="no-data">暂无产品</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

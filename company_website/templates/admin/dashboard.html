@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+
+{% block title %}仪表盘{% endblock %}
+
+{% block header %}仪表盘{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>产品总数</h3>
+            <p class="stat-number">{{ product_count }}</p>
+            <a href="{{ url_for('admin.products') }}" class="btn btn-secondary">查看产品</a>
+        </div>
+        <div class="stat-card">
+            <h3>新闻总数</h3>
+            <p class="stat-number">{{ news_count }}</p>
+            <a href="{{ url_for('admin.news') }}" class="btn btn-secondary">查看新闻</a>
+        </div>
+        <div class="stat-card">
+            <h3>未读留言</h3>
+            <p class="stat-number">{{ message_count }}</p>
+            <a href="{{ url_for('admin.messages') }}" class="btn btn-secondary">查看留言</a>
+        </div>
+    </div>
+
+    <div class="recent-section">
+        <h2>最新留言</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>姓名</th>
+                    <th>邮箱</th>
+                    <th>主题</th>
+                    <th>状态</th>
+                    <th>时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for message in recent_messages %}
+                <tr>
+                    <td>{{ message.name }}</td>
+                    <td>{{ message.email }}</td>
+                    <td>{{ message.subject if message.subject else '-' }}</td>
+                    <td>
+                        <span class="status-badge {{ message.status }}">{{ message.status }}</span>
+                    </td>
+                    <td>{{ message.created }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.view_message', id=message.id) }}" class="btn btn-small">查看</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if not recent_messages %}
+        <p class="no-data">暂无留言</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

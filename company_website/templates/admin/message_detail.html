@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+
+{% block title %}留言详情{% endblock %}
+
+{% block header %}留言详情{% endblock %}
+
+{% block content %}
+<div class="message-detail">
+    <div class="detail-section">
+        <h2>基本信息</h2>
+        <table class="detail-table">
+            <tr>
+                <th>姓名</th>
+                <td>{{ message.name }}</td>
+            </tr>
+            <tr>
+                <th>邮箱</th>
+                <td>{{ message.email }}</td>
+            </tr>
+            <tr>
+                <th>电话</th>
+                <td>{{ message.phone if message.phone else '-' }}</td>
+            </tr>
+            <tr>
+                <th>主题</th>
+                <td>{{ message.subject if message.subject else '-' }}</td>
+            </tr>
+            <tr>
+                <th>状态</th>
+                <td>
+                    <span class="status-badge {{ message.status }}">{{ message.status }}</span>
+                </td>
+            </tr>
+            <tr>
+                <th>时间</th>
+                <td>{{ message.created }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="detail-section">
+        <h2>留言内容</h2>
+        <div class="message-content">
+            {{ message.content|nl2br }}
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="{{ url_for('admin.messages') }}" class="btn btn-secondary">返回列表</a>
+        <form method="post" action="{{ url_for('admin.delete_message', id=message.id) }}" style="display:inline;">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('确定要删除吗？')">删除</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
