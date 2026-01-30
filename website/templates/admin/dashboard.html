@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+
+{% block title %}控制台 - 后台管理{% endblock %}
+{% block page_title %}控制台{% endblock %}
+
+{% block content %}
+<div class="stats">
+    <div class="stat-card">
+        <h3>产品总数</h3>
+        <div class="number">{{ products_count }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>新闻总数</h3>
+        <div class="number">{{ news_count }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>留言总数</h3>
+        <div class="number">{{ contacts_count }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>未读留言</h3>
+        <div class="number" style="color: #e74c3c;">{{ unread_contacts }}</div>
+    </div>
+</div>
+
+<div class="content">
+    <h2>快速操作</h2>
+    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{{ url_for('admin.create_product') }}" class="btn btn-primary">添加产品</a>
+        <a href="{{ url_for('admin.create_news') }}" class="btn btn-success">发布新闻</a>
+        <a href="{{ url_for('admin.manage_contacts') }}" class="btn btn-warning">查看留言</a>
+        <a href="{{ url_for('main.index') }}" class="btn btn-secondary" style="background: #95a5a6; color: white;">查看网站</a>
+    </div>
+</div>
+{% endblock %}

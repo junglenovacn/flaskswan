@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}后台管理{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: #f0f2f5; }
+        .admin-container { display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: #2c3e50; color: white; padding: 1rem 0; }
+        .sidebar h2 { padding: 1rem; font-size: 1.2rem; border-bottom: 1px solid #34495e; }
+        .sidebar nav ul { list-style: none; }
+        .sidebar nav a { display: block; padding: 1rem; color: white; text-decoration: none; transition: background 0.3s; }
+        .sidebar nav a:hover { background: #34495e; }
+        .main-content { flex: 1; padding: 2rem; }
+        .header { background: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
+        .header h1 { font-size: 1.5rem; color: #2c3e50; }
+        .content { background: white; padding: 2rem; border-radius: 8px; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; font-weight: bold; }
+        .btn { padding: 0.4rem 1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-warning { background: #f39c12; color: white; }
+        .flash-message { padding: 1rem; margin: 1rem 0; border-radius: 4px; }
+        .flash-success { background: #d4edda; color: #155724; }
+        .flash-danger { background: #f8d7da; color: #721c24; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 8px; }
+        .stat-card h3 { color: #666; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .stat-card .number { font-size: 2rem; color: #2c3e50; }
+        form { max-width: 600px; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .form-group textarea { min-height: 150px; }
+        .checkbox-group { display: flex; align-items: center; gap: 0.5rem; }
+        .checkbox-group input { width: auto; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <h2>后台管理</h2>
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('admin.dashboard') }}">控制台</a></li>
+                    <li><a href="{{ url_for('admin.manage_products') }}">产品管理</a></li>
+                    <li><a href="{{ url_for('admin.manage_news') }}">新闻管理</a></li>
+                    <li><a href="{{ url_for('admin.manage_contacts') }}">留言管理</a></li>
+                    <li><a href="{{ url_for('admin.manage_pages') }}">页面内容</a></li>
+                    <li><a href="{{ url_for('main.index') }}">返回首页</a></li>
+                    <li><a href="{{ url_for('admin.logout') }}">退出登录</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <div style="flex: 1;">
+            <header class="header">
+                <h1>{% block page_title %}后台管理{% endblock %}</h1>
+                <span>欢迎，{{ current_user.username }}</span>
+            </header>
+            
+            <main class="main-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

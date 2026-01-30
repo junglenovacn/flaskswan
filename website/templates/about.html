@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}关于我们 - 企业网站{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 0;">
+    <div class="container">
+        <h1>关于我们</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2>{{ content.title if content else '公司简介' }}</h2>
+            <p style="margin-top: 1rem; line-height: 2;">
+                {{ content.content if content and content.content else '
+                我们是一家专注于创新与发展的企业。多年来，我们始终坚持以客户为中心，
+                以质量为生命，以创新为动力，不断为客户提供优质的产品和服务。
+                
+                我们拥有一支专业、高效的团队，具备丰富的行业经验和创新能力。
+                我们相信，通过不断的努力和创新，一定能够为客户创造更大的价值。
+                
+                展望未来，我们将继续秉承"诚信、创新、共赢"的企业精神，
+                与客户携手共进，共创美好未来。
+                ' }}
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

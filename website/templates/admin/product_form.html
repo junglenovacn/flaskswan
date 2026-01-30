@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ '编辑产品' if product else '添加产品' }} - 后台管理{% endblock %}
+{% block page_title %}{{ '编辑产品' if product else '添加产品' }}{% endblock %}
+
+{% block content %}
+<div class="content">
+    <form method="POST">
+        <div class="form-group">
+            <label for="name">产品名称 *</label>
+            <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="description">产品描述</label>
+            <textarea id="description" name="description">{{ product.description if product else '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="price">价格</label>
+            <input type="number" id="price" name="price" step="0.01" value="{{ product.price if product else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="category">分类</label>
+            <input type="text" id="category" name="category" value="{{ product.category if product else '' }}">
+        </div>
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="is_active" name="is_active" {{ 'checked' if product and product.is_active else '' }}>
+            <label for="is_active">启用</label>
+        </div>
+        <div style="margin-top: 1rem;">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a href="{{ url_for('admin.manage_products') }}" class="btn" style="background: #95a5a6; color: white;">取消</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
