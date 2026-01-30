@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}首页 - 企业网站系统{% endblock %}
+
+{% block content %}
+<!-- 首页横幅 -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">{{ company_info.name if company_info else '企业网站系统' }}</h1>
+                <p class="lead">{{ company_info.description if company_info else '欢迎来到我们的企业网站，我们致力于为您提供最优质的产品和服务。' }}</p>
+                <a href="{{ url_for('main.about') }}" class="btn btn-primary btn-lg">了解更多</a>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-outline-secondary btn-lg ms-2">联系我们</a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://picsum.photos/seed/hero/600/400.jpg" alt="企业图片" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 产品展示 -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">产品展示</h2>
+                <p class="text-muted">我们提供的高质量产品</p>
+            </div>
+        </div>
+        <div class="row">
+            {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if product.image %}
+                    <img src="{{ product.image }}" class="card-img-top" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="https://picsum.photos/seed/product{{ product.id }}/400/300.jpg" class="card-img-top" alt="{{ product.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text">{{ product.description[:100] }}{% if product.description|length > 100 %}...{% endif %}</p>
+                        {% if product.price %}
+                        <p class="card-text"><strong>价格: ¥{{ "%.2f"|format(product.price) }}</strong></p>
+                        {% endif %}
+                        <a href="{{ url_for('main.product_detail', id=product.id) }}" class="btn btn-primary">查看详情</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if products %}
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.products') }}" class="btn btn-outline-primary">查看更多产品</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- 新闻动态 -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">新闻动态</h2>
+                <p class="text-muted">了解我们的最新动态</p>
+            </div>
+        </div>
+        <div class="row">
+            {% for news_item in news %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if news_item.image %}
+                    <img src="{{ news_item.image }}" class="card-img-top" alt="{{ news_item.title }}">
+                    {% else %}
+                    <img src="https://picsum.photos/seed/news{{ news_item.id }}/400/250.jpg" class="card-img-top" alt="{{ news_item.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ news_item.title }}</h5>
+                        <p class="news-date"><i class="bi bi-calendar3"></i> {{ news_item.created.strftime('%Y-%m-%d') }}</p>
+                        <p class="card-text">{{ news_item.content[:100] }}{% if news_item.content|length > 100 %}...{% endif %}</p>
+                        <a href="{{ url_for('main.news_detail', id=news_item.id) }}" class="btn btn-outline-primary">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if news %}
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.news') }}" class="btn btn-outline-primary">查看更多新闻</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

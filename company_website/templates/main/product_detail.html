@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - 产品详情 - 企业网站系统{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">首页</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('main.products') }}">产品展示</a></li>
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <div class="col-md-6">
+            {% if product.image %}
+            <img src="{{ product.image }}" class="img-fluid rounded" alt="{{ product.name }}">
+            {% else %}
+            <img src="https://picsum.photos/seed/product{{ product.id }}/600/450.jpg" class="img-fluid rounded" alt="{{ product.name }}">
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1>{{ product.name }}</h1>
+            {% if product.price %}
+            <h3 class="text-primary mb-4">¥{{ "%.2f"|format(product.price) }}</h3>
+            {% endif %}
+            
+            <div class="mb-4">
+                <h5>产品描述</h5>
+                <p>{{ product.description }}</p>
+            </div>
+            
+            <div class="mb-4">
+                <h5>产品特点</h5>
+                <ul>
+                    <li>高质量材料制造</li>
+                    <li>严格的质量控制</li>
+                    <li>完善的售后服务</li>
+                    <li>符合行业标准</li>
+                </ul>
+            </div>
+            
+            <div class="d-flex">
+                <a href="{{ url_for('main.contact') }}" class="btn btn-primary btn-lg me-3">立即咨询</a>
+                <a href="{{ url_for('main.products') }}" class="btn btn-outline-secondary btn-lg">返回产品列表</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>相关产品</h3>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="https://picsum.photos/seed/related1/400/300.jpg" class="card-img-top" alt="相关产品">
+                        <div class="card-body">
+                            <h5 class="card-title">相关产品 1</h5>
+                            <p class="card-text">这是一个相关产品的简短描述。</p>
+                            <a href="#" class="btn btn-primary">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="https://picsum.photos/seed/related2/400/300.jpg" class="card-img-top" alt="相关产品">
+                        <div class="card-body">
+                            <h5 class="card-title">相关产品 2</h5>
+                            <p class="card-text">这是一个相关产品的简短描述。</p>
+                            <a href="#" class="btn btn-primary">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="https://picsum.photos/seed/related3/400/300.jpg" class="card-img-top" alt="相关产品">
+                        <div class="card-body">
+                            <h5 class="card-title">相关产品 3</h5>
+                            <p class="card-text">这是一个相关产品的简短描述。</p>
+                            <a href="#" class="btn btn-primary">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

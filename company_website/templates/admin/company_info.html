@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block admin_title %}公司信息管理{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">公司信息管理</h6>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="name" class="form-label">公司名称 <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ company_info.name if company_info else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="website" class="form-label">网站</label>
+                    <input type="text" class="form-control" id="website" name="website" value="{{ company_info.website if company_info else '' }}">
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">公司简介</label>
+                <textarea class="form-control" id="description" name="description" rows="4">{{ company_info.description if company_info else '' }}</textarea>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="address" class="form-label">地址</label>
+                    <input type="text" class="form-control" id="address" name="address" value="{{ company_info.address if company_info else '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="phone" class="form-label">电话</label>
+                    <input type="text" class="form-control" id="phone" name="phone" value="{{ company_info.phone if company_info else '' }}">
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="email" class="form-label">邮箱</label>
+                <input type="email" class="form-control" id="email" name="email" value="{{ company_info.email if company_info else '' }}">
+            </div>
+            
+            <div class="d-flex justify-content-end">
+                <a href="{{ url_for('admin_panel.dashboard') }}" class="btn btn-secondary me-2">取消</a>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
