@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}新闻动态 - 企业网站{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 0;">
+    <div class="container">
+        <h1>新闻动态</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            {% for news_item in news %}
+            <div class="news-item">
+                <h3><a href="{{ url_for('main.news_detail', id=news_item.id) }}" style="color: #2c3e50; text-decoration: none;">{{ news_item.title }}</a></h3>
+                <p class="news-meta">{{ news_item.created_at.strftime('%Y-%m-%d') }} | 阅读：{{ news_item.views }}</p>
+                <p style="margin-top: 0.5rem; color: #666;">{{ news_item.content[:150] if news_item.content else '' }}...</p>
+                <a href="{{ url_for('main.news_detail', id=news_item.id) }}" style="color: #3498db; text-decoration: none;">阅读更多 &raquo;</a>
+            </div>
+            {% else %}
+            <p style="text-align: center;">暂无新闻</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+
+{% block title %}留言管理 - 后台管理{% endblock %}
+{% block page_title %}留言管理{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h2>留言列表</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>邮箱</th>
+                <th>电话</th>
+                <th>状态</th>
+                <th>创建时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+            <tr style="{{ 'background: #f8f9fa;' if contact.is_read else '' }}">
+                <td>{{ contact.id }}</td>
+                <td>{{ contact.name }}</td>
+                <td>{{ contact.email }}</td>
+                <td>{{ contact.phone or '-' }}</td>
+                <td>{{ '已读' if contact.is_read else '未读' }}</td>
+                <td>{{ contact.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <button class="btn btn-warning" style="font-size: 0.8rem; padding: 0.3rem 0.8rem;" onclick="showMessage({{ contact.id }})">查看</button>
+                    <a href="{{ url_for('admin.toggle_contact_read', id=contact.id) }}" class="btn btn-primary" style="font-size: 0.8rem; padding: 0.3rem 0.8rem;">{{ '标记未读' if contact.is_read else '标记已读' }}</a>
+                    <a href="{{ url_for('admin.delete_contact', id=contact.id) }}" class="btn btn-danger" style="font-size: 0.8rem; padding: 0.3rem 0.8rem;" onclick="return confirm('确定要删除这条留言吗？')">删除</a>
+                </td>
+            </tr>
+            <tr id="message-{{ contact.id }}" style="display: none;">
+                <td colspan="7" style="background: #f0f0f0;">
+                    <strong>留言内容：</strong>{{ contact.message }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" style="text-align: center;">暂无留言</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function showMessage(id) {
+    var row = document.getElementById('message-' + id);
+    row.style.display = row.style.display === 'none' ? 'table-row' : 'none';
+}
+</script>
+{% endblock %}

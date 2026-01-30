@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}联系我们 - 企业网站{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 0;">
+    <div class="container">
+        <h1>联系我们</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container">
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 3rem;">
+            <div>
+                <h2>联系方式</h2>
+                <div style="margin-top: 2rem;">
+                    <p><strong>地址：</strong>{{ content.content if content and content.content else 'xxx省xxx市xxx区xxx路xxx号' }}</p>
+                    <p><strong>电话：</strong>xxx-xxxx-xxxx</p>
+                    <p><strong>邮箱：</strong>contact@company.com</p>
+                    <p><strong>工作时间：</strong>周一至周五 9:00 - 18:00</p>
+                </div>
+            </div>
+            <div>
+                <h2>在线留言</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="name">姓名 *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">邮箱 *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">电话</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">留言内容 *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">提交留言</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

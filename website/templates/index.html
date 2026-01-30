@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 企业网站{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>欢迎来到我们的企业网站</h1>
+        <p>专业、创新、值得信赖的合作伙伴</p>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container">
+        <h2 class="section-title">热门产品</h2>
+        <div class="grid">
+            {% for product in products %}
+            <div class="card">
+                <div style="height: 200px; background: #eee; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: #999;">产品图片</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ product.name }}</h3>
+                    <p class="card-text">{{ product.description[:100] if product.description else '暂无描述' }}</p>
+                    <a href="{{ url_for('main.product_detail', id=product.id) }}" class="btn btn-primary">查看详情</a>
+                </div>
+            </div>
+            {% else %}
+            <p style="text-align: center; grid-column: 1 / -1;">暂无产品</p>
+            {% endfor %}
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{{ url_for('main.products') }}" class="btn btn-secondary">查看更多产品</a>
+        </div>
+    </div>
+</section>
+
+<section class="content" style="background: #f8f9fa;">
+    <div class="container">
+        <h2 class="section-title">最新新闻</h2>
+        <div class="grid">
+            {% for news_item in news %}
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">{{ news_item.title }}</h3>
+                    <p class="card-text">{{ news_item.content[:100] if news_item.content else '暂无内容' }}</p>
+                    <p class="news-meta">{{ news_item.created_at.strftime('%Y-%m-%d') }} | 阅读：{{ news_item.views }}</p>
+                    <a href="{{ url_for('main.news_detail', id=news_item.id) }}" class="btn btn-primary">阅读更多</a>
+                </div>
+            </div>
+            {% else %}
+            <p style="text-align: center; grid-column: 1 / -1;">暂无新闻</p>
+            {% endfor %}
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{{ url_for('main.news_list') }}" class="btn btn-secondary">查看更多新闻</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
