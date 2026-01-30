@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}企业网站系统{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .hero-section {
+            background-color: #f8f9fa;
+            padding: 4rem 0;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 2rem 0;
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        .news-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .admin-sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    {% if request.endpoint.startswith('admin') %}
+    <!-- 后台导航 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('admin_panel.dashboard') }}">企业网站管理系统</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{{ url_for('main.index') }}">查看网站</a>
+                {% if g.admin %}
+                <a class="nav-link" href="{{ url_for('auth.logout') }}">退出</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-3 col-lg-2 d-md-block admin-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}" href="{{ url_for('admin_panel.dashboard') }}">
+                                <i class="bi bi-speedometer2"></i> 控制面板
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'admin.company_info' %}active{% endif %}" href="{{ url_for('admin_panel.company_info') }}">
+                                <i class="bi bi-building"></i> 公司信息
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint.startswith('admin.product') %}active{% endif %}" href="{{ url_for('admin_panel.products') }}">
+                                <i class="bi bi-box"></i> 产品管理
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint.startswith('admin.news') %}active{% endif %}" href="{{ url_for('admin_panel.news') }}">
+                                <i class="bi bi-newspaper"></i> 新闻管理
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint.startswith('admin.message') %}active{% endif %}" href="{{ url_for('admin_panel.messages') }}">
+                                <i class="bi bi-envelope"></i> 留言管理
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">{% block admin_title %}控制面板{% endblock %}</h1>
+                </div>
+                
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {% for message in messages %}
+                    {{ message }}
+                    {% endfor %}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endif %}
+                {% endwith %}
+                
+                {% block admin_content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    {% else %}
+    <!-- 前台导航 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">企业网站</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}" href="{{ url_for('main.index') }}">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}" href="{{ url_for('main.about') }}">关于我们</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint.startswith('main.product') %}active{% endif %}" href="{{ url_for('main.products') }}">产品展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint.startswith('main.news') %}active{% endif %}" href="{{ url_for('main.news') }}">新闻动态</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'main.contact' %}active{% endif %}" href="{{ url_for('main.contact') }}">联系我们</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.login') }}">管理后台</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="container mt-3">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {% for message in messages %}
+            {{ message }}
+            {% endfor %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+    {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+    
+    <!-- 页脚 -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>联系我们</h5>
+                    <p>电话：010-12345678<br>
+                    邮箱：info@example.com<br>
+                    地址：北京市朝阳区科技园区123号</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>快速链接</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{{ url_for('main.index') }}" class="text-white">首页</a></li>
+                        <li><a href="{{ url_for('main.about') }}" class="text-white">关于我们</a></li>
+                        <li><a href="{{ url_for('main.products') }}" class="text-white">产品展示</a></li>
+                        <li><a href="{{ url_for('main.news') }}" class="text-white">新闻动态</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>关注我们</h5>
+                    <p>订阅我们的最新资讯</p>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3"><i class="bi bi-wechat"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-sina-weibo"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p>&copy; 2023 企业网站系统. 版权所有.</p>
+            </div>
+        </div>
+    </footer>
+    {% endif %}
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

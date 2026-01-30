@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block admin_title %}{% if product %}编辑产品{% else %}添加产品{% endif %}{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">{% if product %}编辑产品{% else %}添加产品{% endif %}</h6>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label">产品名称 <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ product.name if product else '' }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">产品描述</label>
+                <textarea class="form-control" id="description" name="description" rows="6">{{ product.description if product else '' }}</textarea>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="price" class="form-label">价格</label>
+                    <input type="number" step="0.01" class="form-control" id="price" name="price" value="{{ product.price if product else '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="image" class="form-label">图片URL</label>
+                    <input type="text" class="form-control" id="image" name="image" value="{{ product.image if product else '' }}">
+                    <div class="form-text">请输入完整的图片URL地址，留空将使用默认图片</div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-end">
+                <a href="{{ url_for('admin_panel.products') }}" class="btn btn-secondary me-2">取消</a>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

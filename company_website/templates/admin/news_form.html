@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block admin_title %}{% if news_item %}编辑新闻{% else %}添加新闻{% endif %}{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">{% if news_item %}编辑新闻{% else %}添加新闻{% endif %}</h6>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label for="title" class="form-label">新闻标题 <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="title" name="title" value="{{ news_item.title if news_item else '' }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="content" class="form-label">新闻内容</label>
+                <textarea class="form-control" id="content" name="content" rows="10">{{ news_item.content if news_item else '' }}</textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label for="image" class="form-label">图片URL</label>
+                <input type="text" class="form-control" id="image" name="image" value="{{ news_item.image if news_item else '' }}">
+                <div class="form-text">请输入完整的图片URL地址，留空将使用默认图片</div>
+            </div>
+            
+            <div class="d-flex justify-content-end">
+                <a href="{{ url_for('admin_panel.news') }}" class="btn btn-secondary me-2">取消</a>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

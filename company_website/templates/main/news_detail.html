@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ news_item.title }} - 新闻详情 - 企业网站系统{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">首页</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('main.news') }}">新闻动态</a></li>
+            <li class="breadcrumb-item active">{{ news_item.title }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <article>
+                <header class="mb-4">
+                    <h1>{{ news_item.title }}</h1>
+                    <div class="news-date">
+                        <i class="bi bi-calendar3"></i> 发布时间：{{ news_item.created.strftime('%Y年%m月%d日') }}
+                        {% if news_item.updated != news_item.created %}
+                        <span class="ms-3"><i class="bi bi-pencil"></i> 更新时间：{{ news_item.updated.strftime('%Y年%m月%d日') }}</span>
+                        {% endif %}
+                    </div>
+                </header>
+                
+                {% if news_item.image %}
+                <div class="mb-4">
+                    <img src="{{ news_item.image }}" class="img-fluid rounded" alt="{{ news_item.title }}">
+                </div>
+                {% endif %}
+                
+                <div class="article-content">
+                    <p class="lead">{{ news_item.content[:200] }}...</p>
+                    <p>{{ news_item.content }}</p>
+                </div>
+                
+                <footer class="mt-5 pt-4 border-top">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5>分享这篇文章</h5>
+                            <div class="d-flex">
+                                <a href="#" class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-wechat"></i> 微信</a>
+                                <a href="#" class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-sina-weibo"></i> 微博</a>
+                                <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-link-45deg"></i> 复制链接</a>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('main.news') }}" class="btn btn-outline-primary">返回新闻列表</a>
+                    </div>
+                </footer>
+            </article>
+            
+            <div class="mt-5">
+                <h3>相关新闻</h3>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="https://picsum.photos/seed/relatednews1/200/150.jpg" class="img-fluid rounded-start" alt="相关新闻">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h6 class="card-title">相关新闻标题 1</h6>
+                                        <p class="card-text small">这是相关新闻的简短描述...</p>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">阅读更多</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="https://picsum.photos/seed/relatednews2/200/150.jpg" class="img-fluid rounded-start" alt="相关新闻">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h6 class="card-title">相关新闻标题 2</h6>
+                                        <p class="card-text small">这是相关新闻的简短描述...</p>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">阅读更多</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>最新新闻</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">新闻标题 1</h6>
+                                <small>3天前</small>
+                            </div>
+                            <p class="mb-1">新闻简短描述...</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">新闻标题 2</h6>
+                                <small>1周前</small>
+                            </div>
+                            <p class="mb-1">新闻简短描述...</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">新闻标题 3</h6>
+                                <small>2周前</small>
+                            </div>
+                            <p class="mb-1">新闻简短描述...</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5>产品推荐</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">产品名称 1</h6>
+                                <small class="text-primary">¥99.00</small>
+                            </div>
+                            <p class="mb-1">产品简短描述...</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">产品名称 2</h6>
+                                <small class="text-primary">¥199.00</small>
+                            </div>
+                            <p class="mb-1">产品简短描述...</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

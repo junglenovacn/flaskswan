@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block admin_title %}新闻管理{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">新闻管理</h6>
+        <a href="{{ url_for('admin_panel.news_create') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="bi bi-plus-circle"></i> 添加新闻
+        </a>
+    </div>
+    <div class="card-body">
+        {% if news_list %}
+        <div class="table-responsive">
+            <table class="table table-bordered" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>标题</th>
+                        <th>内容</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for news_item in news_list %}
+                    <tr>
+                        <td>{{ news_item.id }}</td>
+                        <td>{{ news_item.title }}</td>
+                        <td>{{ news_item.content[:50] }}{% if news_item.content|length > 50 %}...{% endif %}</td>
+                        <td>{{ news_item.created.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('admin_panel.news_edit', id=news_item.id) }}" class="btn btn-sm btn-info">编辑</a>
+                            <form method="post" action="{{ url_for('admin_panel.news_delete', id=news_item.id) }}" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('确定要删除这条新闻吗？')">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            暂无新闻信息，<a href="{{ url_for('admin_panel.news_create') }}">点击这里添加第一条新闻</a>。
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

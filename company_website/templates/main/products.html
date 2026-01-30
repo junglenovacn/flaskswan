@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}产品展示 - 企业网站系统{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">产品展示</h1>
+            <p class="lead">我们提供的高质量产品，满足您的各种需求</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if product.image %}
+                <img src="{{ product.image }}" class="card-img-top" alt="{{ product.name }}">
+                {% else %}
+                <img src="https://picsum.photos/seed/product{{ product.id }}/400/300.jpg" class="card-img-top" alt="{{ product.name }}">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description[:150] }}{% if product.description|length > 150 %}...{% endif %}</p>
+                    {% if product.price %}
+                    <p class="card-text mt-auto"><strong>价格: ¥{{ "%.2f"|format(product.price) }}</strong></p>
+                    {% endif %}
+                    <div class="mt-auto">
+                        <a href="{{ url_for('main.product_detail', id=product.id) }}" class="btn btn-primary">查看详情</a>
+                        <a href="{{ url_for('main.contact') }}" class="btn btn-outline-secondary">咨询</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                暂无产品信息，请稍后再来查看。
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

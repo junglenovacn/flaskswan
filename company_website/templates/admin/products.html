@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block admin_title %}产品管理{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">产品管理</h6>
+        <a href="{{ url_for('admin_panel.product_create') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="bi bi-plus-circle"></i> 添加产品
+        </a>
+    </div>
+    <div class="card-body">
+        {% if products %}
+        <div class="table-responsive">
+            <table class="table table-bordered" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>产品名称</th>
+                        <th>描述</th>
+                        <th>价格</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.id }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.description[:50] }}{% if product.description|length > 50 %}...{% endif %}</td>
+                        <td>{% if product.price %}¥{{ "%.2f"|format(product.price) }}{% else %}未设置{% endif %}</td>
+                        <td>{{ product.created.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('admin_panel.product_edit', id=product.id) }}" class="btn btn-sm btn-info">编辑</a>
+                            <form method="post" action="{{ url_for('admin_panel.product_delete', id=product.id) }}" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('确定要删除这个产品吗？')">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            暂无产品信息，<a href="{{ url_for('admin_panel.product_create') }}">点击这里添加第一个产品</a>。
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

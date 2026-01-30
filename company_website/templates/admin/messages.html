@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block admin_title %}留言管理{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">留言管理</h6>
+    </div>
+    <div class="card-body">
+        {% if messages %}
+        <div class="table-responsive">
+            <table class="table table-bordered" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>姓名</th>
+                        <th>联系方式</th>
+                        <th>主题</th>
+                        <th>留言内容</th>
+                        <th>时间</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for message in messages %}
+                    <tr>
+                        <td>{{ message.id }}</td>
+                        <td>{{ message.name }}</td>
+                        <td>
+                            {% if message.email %}{{ message.email }}<br>{% endif %}
+                            {% if message.phone %}{{ message.phone }}{% endif %}
+                        </td>
+                        <td>{{ message.subject or '无主题' }}</td>
+                        <td>{{ message.content[:50] }}{% if message.content|length > 50 %}...{% endif %}</td>
+                        <td>{{ message.created.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if message.is_read %}
+                            <span class="badge bg-success">已读</span>
+                            {% else %}
+                            <span class="badge bg-warning">未读</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not message.is_read %}
+                            <form method="post" action="{{ url_for('admin_panel.message_read', id=message.id) }}" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">标记已读</button>
+                            </form>
+                            {% endif %}
+                            <form method="post" action="{{ url_for('admin_panel.message_delete', id=message.id) }}" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('确定要删除这条留言吗？')">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            暂无留言信息。
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

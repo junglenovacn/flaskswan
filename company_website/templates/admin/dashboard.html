@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block admin_title %}控制面板{% endblock %}
+
+{% block admin_content %}
+<!-- 统计卡片 -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">产品总数</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ product_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-box fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">新闻总数</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ news_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-newspaper fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">未读留言</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ message_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-envelope fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">系统状态</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">正常</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-check-circle fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 最新留言 -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">最新留言</h6>
+        <a href="{{ url_for('admin_panel.messages') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">查看全部</a>
+    </div>
+    <div class="card-body">
+        {% if messages %}
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>主题</th>
+                        <th>时间</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for message in messages %}
+                    <tr>
+                        <td>{{ message.name }}</td>
+                        <td>{{ message.subject or '无主题' }}</td>
+                        <td>{{ message.created.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if message.is_read %}
+                            <span class="badge bg-success">已读</span>
+                            {% else %}
+                            <span class="badge bg-warning">未读</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin_panel.messages') }}" class="btn btn-sm btn-info">查看</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            暂无留言信息。
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 快捷操作 -->
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">快捷操作</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <a href="{{ url_for('admin_panel.product_create') }}" class="btn btn btn-block btn-outline-primary">
+                            <i class="bi bi-plus-circle"></i> 添加产品
+                        </a>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <a href="{{ url_for('admin_panel.news_create') }}" class="btn btn btn-block btn-outline-success">
+                            <i class="bi bi-plus-circle"></i> 添加新闻
+                        </a>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <a href="{{ url_for('admin_panel.company_info') }}" class="btn btn btn-block btn-outline-info">
+                            <i class="bi bi-building"></i> 公司信息
+                        </a>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <a href="{{ url_for('main.index') }}" class="btn btn btn-block btn-outline-secondary">
+                            <i class="bi bi-eye"></i> 查看网站
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">系统信息</h6>
+            </div>
+            <div class="card-body">
+                <div class="row no-gutters align-items-center mb-3">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">系统版本</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">企业网站系统 v1.0</div>
+                    </div>
+                </div>
+                <div class="row no-gutters align-items-center mb-3">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">框架版本</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">Flask 3.2.0</div>
+                    </div>
+                </div>
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">数据库</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">SQLite</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
