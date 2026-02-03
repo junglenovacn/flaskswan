@@ -1,0 +1,46 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}查看留言{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>查看留言</h1>
+</div>
+
+<div class="message-detail">
+    <div class="message-info">
+        <div class="info-row">
+            <label>姓名：</label>
+            <span>{{ message.name }}</span>
+        </div>
+        <div class="info-row">
+            <label>电话：</label>
+            <span>{{ message.phone or '-' }}</span>
+        </div>
+        <div class="info-row">
+            <label>邮箱：</label>
+            <span>{{ message.email or '-' }}</span>
+        </div>
+        <div class="info-row">
+            <label>主题：</label>
+            <span>{{ message.subject or '无主题' }}</span>
+        </div>
+        <div class="info-row">
+            <label>时间：</label>
+            <span>{{ message.created_at }}</span>
+        </div>
+    </div>
+    
+    <div class="message-content">
+        <h3>留言内容</h3>
+        <div class="content-box">
+            {{ message.content | nl2br }}
+        </div>
+    </div>
+    
+    <div class="form-actions">
+        <a href="{{ url_for('admin.messages') }}" class="btn btn-outline">返回列表</a>
+        <a href="{{ url_for('admin.message_delete', id=message.id) }}" class="btn btn-danger" onclick="return confirm('确定要删除吗？')">删除留言</a>
+    </div>
+</div>
+{% endblock %}
