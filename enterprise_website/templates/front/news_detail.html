@@ -1,0 +1,75 @@
+{% extends 'front/base.html' %}
+
+{% block title %}{{ news.title }} - {{ site_config.site_name }}{% endblock %}
+
+{% block content %}
+<section class="section page-header">
+    <div class="container">
+        <h1>新闻详情</h1>
+        <div class="breadcrumb">
+            <a href="{{ url_for('front.index') }}">首页</a>
+            <span>/</span>
+            <a href="{{ url_for('front.news') }}">新闻资讯</a>
+            <span>/</span>
+            <span>{{ news.title }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="section news-detail">
+    <div class="container">
+        <article class="news-article">
+            <header class="news-header">
+                <h1>{{ news.title }}</h1>
+                <div class="news-meta">
+                    <span class="news-category">{{ news.category_name }}</span>
+                    <span class="news-date">发布时间：{{ news.created_at.strftime('%Y-%m-%d %H:%M') if news.created_at else '' }}</span>
+                    {% if news.author %}
+                    <span class="news-author">作者：{{ news.author }}</span>
+                    {% endif %}
+                    <span class="news-views">浏览：{{ news.views }} 次</span>
+                </div>
+            </header>
+            
+            {% if news.image %}
+            <div class="news-featured-image">
+                <img src="{{ url_for('static', filename='uploads/' + news.image) }}" alt="{{ news.title }}">
+            </div>
+            {% endif %}
+            
+            <div class="news-body">
+                {{ news.content | safe }}
+            </div>
+        </article>
+        
+        <div class="news-nav">
+            <a href="{{ url_for('front.news') }}" class="btn btn-outline">&larr; 返回新闻列表</a>
+        </div>
+    </div>
+</section>
+
+<!-- 相关新闻 -->
+{% if related %}
+<section class="section related-news">
+    <div class="container">
+        <h2>相关新闻</h2>
+        <div class="news-list">
+            {% for item in related %}
+            {% if item.id != news.id %}
+            <div class="news-item">
+                <div class="news-date">
+                    <span class="day">{{ item.created_at.strftime('%d') if item.created_at else '--' }}</span>
+                    <span class="month">{{ item.created_at.strftime('%Y-%m') if item.created_at else '--' }}</span>
+                </div>
+                <div class="news-content">
+                    <h3><a href="{{ url_for('front.news_detail', id=item.id) }}">{{ item.title }}</a></h3>
+                    <p>{{ item.summary or item.title }}</p>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site_config.site_title or site_config.site_name }}{% endblock %}</title>
+    <meta name="keywords" content="{{ site_config.site_keywords or '' }}">
+    <meta name="description" content="{{ site_config.site_description or '' }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('front.index') }}">
+                    <h1>{{ site_config.site_name }}</h1>
+                </a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="{{ url_for('front.index') }}">首页</a></li>
+                    <li><a href="{{ url_for('front.about') }}">关于我们</a></li>
+                    <li><a href="{{ url_for('front.products') }}">产品中心</a></li>
+                    <li><a href="{{ url_for('front.news') }}">新闻资讯</a></li>
+                    <li><a href="{{ url_for('front.contact') }}">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>{{ site_config.company_name or site_config.site_name }}</h3>
+                    <p>{{ site_config.site_description or '' }}</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <p>地址：{{ site_config.company_address or '' }}</p>
+                    <p>电话：{{ site_config.company_phone or '' }}</p>
+                    <p>邮箱：{{ site_config.company_email or '' }}</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="{{ url_for('front.about') }}">关于我们</a></li>
+                        <li><a href="{{ url_for('front.products') }}">产品中心</a></li>
+                        <li><a href="{{ url_for('front.news') }}">新闻资讯</a></li>
+                        <li><a href="{{ url_for('front.contact') }}">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ now().year if now is defined else '2024' }} {{ site_config.site_name }}. All rights reserved.</p>
+                {% if site_config.icp %}
+                <p>{{ site_config.icp }}</p>
+                {% endif %}
+                <p><a href="{{ url_for('auth.login') }}">后台管理</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

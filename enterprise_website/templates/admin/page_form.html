@@ -1,0 +1,42 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}编辑页面{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>编辑页面</h1>
+</div>
+
+<div class="form-wrapper">
+    <form method="post">
+        <div class="form-group">
+            <label>页面标识</label>
+            <input type="text" value="{{ page.slug }}" disabled>
+            <small>页面标识不可修改</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="title">页面标题 <span class="required">*</span></label>
+            <input type="text" id="title" name="title" value="{{ page.title }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="content">页面内容</label>
+            <textarea id="content" name="content" rows="20">{{ page.content }}</textarea>
+            <small>支持 HTML 代码</small>
+        </div>
+        
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="is_active" {% if page.is_active %}checked{% endif %}>
+                启用
+            </label>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a href="{{ url_for('admin.pages') }}" class="btn btn-outline">取消</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
