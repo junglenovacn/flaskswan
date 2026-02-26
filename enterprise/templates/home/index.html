@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 企业网站{% endblock %}
+
+{% block content %}
+<div class="banner">
+    <div class="banner-slider">
+        {% for banner in banners %}
+        <div class="banner-item">
+            <img src="{{ banner.image or url_for('static', filename='images/banner.svg') }}" alt="{{ banner.title }}">
+            <div class="banner-caption">
+                <h2>{{ banner.title }}</h2>
+            </div>
+        </div>
+        {% else %}
+        <div class="banner-item">
+            <img src="{{ url_for('static', filename='images/banner.svg') }}" alt="欢迎">
+            <div class="banner-caption">
+                <h2>欢迎访问我们的网站</h2>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<section class="section about-preview">
+    <div class="container">
+        <div class="section-header">
+            <h2>关于我们</h2>
+            <p>了解更多关于我们公司的信息</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>欢迎访问我们的企业网站</h3>
+                <p>我们是一家专注于为客户提供优质产品和服务的公司。公司成立以来，始终秉承"质量第一、客户至上"的经营理念。</p>
+                <a href="{{ url_for('about.index') }}" class="btn">了解更多</a>
+            </div>
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/about.svg') }}" alt="关于我们">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section products-section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>产品中心</h2>
+            <p>我们提供高品质的产品和服务</p>
+        </div>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{ product.image or url_for('static', filename='images/product.svg') }}" alt="{{ product.name }}">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">{{ product.category_name }}</span>
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-desc">{{ product.description }}</p>
+                    <p class="product-price">¥{{ "%.2f"|format(product.price) }}</p>
+                    <a href="{{ url_for('products.detail', id=product.id) }}" class="btn btn-sm">查看详情</a>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty-message">暂无产品</p>
+            {% endfor %}
+        </div>
+        <div class="section-footer">
+            <a href="{{ url_for('products.index') }}" class="btn btn-outline">查看全部产品</a>
+        </div>
+    </div>
+</section>
+
+<section class="section news-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>新闻动态</h2>
+            <p>了解公司最新资讯</p>
+        </div>
+        <div class="news-list">
+            {% for item in news %}
+            <article class="news-item">
+                <div class="news-date">
+                    <span class="day">{{ item.created.strftime('%d') }}</span>
+                    <span class="month">{{ item.created.strftime('%Y-%m') }}</span>
+                </div>
+                <div class="news-content">
+                    <h3><a href="{{ url_for('news.detail', id=item.id) }}">{{ item.title }}</a></h3>
+                    <p>{{ item.summary }}</p>
+                    <a href="{{ url_for('news.detail', id=item.id) }}" class="read-more">阅读更多 →</a>
+                </div>
+            </article>
+            {% else %}
+            <p class="empty-message">暂无新闻</p>
+            {% endfor %}
+        </div>
+        <div class="section-footer">
+            <a href="{{ url_for('news.index') }}" class="btn btn-outline">查看全部新闻</a>
+        </div>
+    </div>
+</section>
+
+<section class="section contact-cta bg-primary">
+    <div class="container">
+        <div class="cta-content">
+            <h2>准备好与我们合作了吗？</h2>
+            <p>立即联系我们，获取更多信息和专属服务</p>
+            <a href="{{ url_for('contact.index') }}" class="btn btn-white">联系我们</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

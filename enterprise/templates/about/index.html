@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}关于我们{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>关于我们</h1>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="container">
+        <div class="content-wrapper">
+            <h2>{{ page.title }}</h2>
+            <div class="page-html-content">
+                {{ page.content|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

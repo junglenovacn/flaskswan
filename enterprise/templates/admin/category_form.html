@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ '编辑分类' if category else '添加分类' }}{% endblock %}
+
+{% block content %}
+<div class="page-header-admin">
+    <h1 class="page-title">{{ '编辑分类' if category else '添加分类' }}</h1>
+    <a href="{{ url_for('admin.categories') }}" class="btn btn-outline">返回列表</a>
+</div>
+
+<form method="post" class="admin-form">
+    <div class="form-group">
+        <label for="name">分类名称 *</label>
+        <input type="text" id="name" name="name" value="{{ category.name if category else '' }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="sort">排序</label>
+        <input type="number" id="sort" name="sort" value="{{ category.sort if category else 0 }}" min="0">
+        <small class="form-help">数字越小，排序越靠前</small>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">{{ '保存修改' if category else '添加分类' }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+
+{% block title %}留言管理{% endblock %}
+
+{% block content %}
+<div class="page-header-admin">
+    <h1 class="page-title">留言管理</h1>
+</div>
+
+{% if messages %}
+<div class="table-container">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>邮箱</th>
+                <th>电话</th>
+                <th>公司</th>
+                <th>留言内容</th>
+                <th>留言时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in messages %}
+            <tr>
+                <td>{{ msg.id }}</td>
+                <td>{{ msg.name }}</td>
+                <td>{{ msg.email or '-' }}</td>
+                <td>{{ msg.phone or '-' }}</td>
+                <td>{{ msg.company or '-' }}</td>
+                <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ msg.content }}</td>
+                <td>{{ msg.created }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('admin.message_delete', id=msg.id) }}" onsubmit="return confirm('确定要删除这条留言吗？');" style="display: inline;">
+                        <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>暂无留言</p>
+</div>
+{% endif %}
+{% endblock %}

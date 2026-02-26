@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+
+{% block title %}轮播图管理{% endblock %}
+
+{% block content %}
+<div class="page-header-admin">
+    <h1 class="page-title">轮播图管理</h1>
+    <a href="{{ url_for('admin.banner_create') }}" class="btn btn-primary">添加轮播图</a>
+</div>
+
+{% if banners %}
+<div class="banner-grid">
+    {% for banner in banners %}
+    <div class="banner-card">
+        <div class="banner-image" style="background-image: url('{{ banner.image }}'); background-size: cover; background-position: center;">
+            {% if not banner.image %}
+            <span class="no-image">无图片</span>
+            {% endif %}
+        </div>
+        <div class="banner-info">
+            <h3>{{ banner.title or '未设置标题' }}</h3>
+            <p class="banner-link">{{ banner.link or '无链接' }}</p>
+            <p class="banner-sort">排序: {{ banner.sort }}</p>
+        </div>
+        <div class="banner-actions">
+            <a href="{{ url_for('admin.banner_edit', id=banner.id) }}" class="btn btn-sm btn-outline">编辑</a>
+            <form method="post" action="{{ url_for('admin.banner_delete', id=banner.id) }}" onsubmit="return confirm('确定要删除这个轮播图吗？');" style="display: inline;">
+                <button type="submit" class="btn btn-sm btn-danger">删除</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>暂无轮播图</p>
+    <a href="{{ url_for('admin.banner_create') }}" class="btn btn-primary">添加轮播图</a>
+</div>
+{% endif %}
+{% endblock %}

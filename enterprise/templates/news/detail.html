@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ news.title }} - 新闻动态{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>新闻详情</h1>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="container">
+        <article class="news-article">
+            <header class="article-header">
+                <h1>{{ news.title }}</h1>
+                <div class="article-meta">
+                    <span>发布时间：{{ news.created.strftime('%Y-%m-%d %H:%M') }}</span>
+                    <span>浏览次数：{{ news.views }}</span>
+                </div>
+            </header>
+            
+            {% if news.summary %}
+            <div class="article-summary">
+                <strong>摘要：</strong>{{ news.summary }}
+            </div>
+            {% endif %}
+            
+            <div class="article-content page-html-content">
+                {{ news.content|safe }}
+            </div>
+            
+            <footer class="article-footer">
+                <div class="article-nav">
+                    {% if prev_news %}
+                    <a href="{{ url_for('news.detail', id=prev_news.id) }}" class="prev-link">← 上一篇：{{ prev_news.title }}</a>
+                    {% endif %}
+                    {% if next_news %}
+                    <a href="{{ url_for('news.detail', id=next_news.id) }}" class="next-link">下一篇：{{ next_news.title }} →</a>
+                    {% endif %}
+                </div>
+                <a href="{{ url_for('news.index') }}" class="btn btn-outline">返回列表</a>
+            </footer>
+        </article>
+    </div>
+</div>
+{% endblock %}
