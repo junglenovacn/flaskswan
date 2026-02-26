@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ '添加产品' if not product else '编辑产品' }}{% endblock %}
+{% block page_title %}{{ '添加产品' if not product else '编辑产品' }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="post" class="admin-form">
+        <div class="form-group">
+            <label for="name">产品名称 *</label>
+            <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="category">分类</label>
+            <input type="text" id="category" name="category" value="{{ product.category if product else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="price">价格</label>
+            <input type="number" id="price" name="price" step="0.01" value="{{ product.price if product else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="image">图片链接</label>
+            <input type="text" id="image" name="image" value="{{ product.image if product else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="description">产品描述</label>
+            <textarea id="description" name="description" rows="5">{{ product.description if product else '' }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a href="{{ url_for('admin.products') }}" class="btn btn-outline">取消</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

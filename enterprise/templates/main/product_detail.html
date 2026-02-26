@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ product.name }}</h1>
+    <nav class="breadcrumb">
+        <a href="{{ url_for('main.products') }}">产品中心</a> &gt; {{ product.name }}
+    </nav>
+</div>
+
+<div class="product-detail">
+    <div class="product-detail-image">
+        {% if product.image %}
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        {% else %}
+        <div class="product-placeholder large">暂无图片</div>
+        {% endif %}
+    </div>
+    <div class="product-detail-info">
+        <h2>{{ product.name }}</h2>
+        {% if product.category %}
+        <p><strong>分类：</strong>{{ product.category }}</p>
+        {% endif %}
+        <p class="price"><strong>价格：</strong>¥{{ product.price if product.price else '面议' }}</p>
+        <div class="product-description">
+            <h3>产品描述</h3>
+            <p>{{ product.description if product.description else '暂无描述' }}</p>
+        </div>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">咨询产品</a>
+    </div>
+</div>
+{% endblock %}

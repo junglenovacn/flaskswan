@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}仪表盘{% endblock %}
+{% block page_title %}仪表盘{% endblock %}
+
+{% block content %}
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+            <h3>{{ product_count }}</h3>
+            <p>产品数量</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📰</div>
+        <div class="stat-info">
+            <h3>{{ news_count }}</h3>
+            <p>新闻数量</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📧</div>
+        <div class="stat-info">
+            <h3>{{ contact_count }}</h3>
+            <p>留言数量</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-section">
+    <h2>最新留言</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>姓名</th>
+                <th>邮箱</th>
+                <th>电话</th>
+                <th>留言内容</th>
+                <th>时间</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in recent_contacts %}
+            <tr>
+                <td>{{ contact.name }}</td>
+                <td>{{ contact.email }}</td>
+                <td>{{ contact.phone }}</td>
+                <td>{{ contact.message[:50] }}...</td>
+                <td>{{ contact.created.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty">暂无留言</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
