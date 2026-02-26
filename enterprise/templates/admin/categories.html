@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+
+{% block title %}分类管理{% endblock %}
+
+{% block content %}
+<div class="page-header-admin">
+    <h1 class="page-title">分类管理</h1>
+    <a href="{{ url_for('admin.category_create') }}" class="btn btn-primary">添加分类</a>
+</div>
+
+{% if categories %}
+<div class="table-container">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>分类名称</th>
+                <th>产品数量</th>
+                <th>排序</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cat in categories %}
+            <tr>
+                <td>{{ cat.id }}</td>
+                <td>{{ cat.name }}</td>
+                <td>{{ cat.product_count }}</td>
+                <td>{{ cat.sort }}</td>
+                <td>
+                    <a href="{{ url_for('admin.category_edit', id=cat.id) }}" class="btn btn-sm btn-outline">编辑</a>
+                    <form method="post" action="{{ url_for('admin.category_delete', id=cat.id) }}" onsubmit="return confirm('确定要删除这个分类吗？');" style="display: inline;">
+                        <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>暂无分类</p>
+    <a href="{{ url_for('admin.category_create') }}" class="btn btn-primary">添加分类</a>
+</div>
+{% endif %}
+{% endblock %}

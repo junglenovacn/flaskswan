@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ '编辑新闻' if news_item else '添加新闻' }}{% endblock %}
+
+{% block content %}
+<div class="page-header-admin">
+    <h1 class="page-title">{{ '编辑新闻' if news_item else '添加新闻' }}</h1>
+    <a href="{{ url_for('admin.news_list') }}" class="btn btn-outline">返回列表</a>
+</div>
+
+<form method="post" class="admin-form">
+    <div class="form-group">
+        <label for="title">新闻标题 *</label>
+        <input type="text" id="title" name="title" value="{{ news_item.title if news_item else '' }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="summary">摘要</label>
+        <textarea id="summary" name="summary" rows="3">{{ news_item.summary if news_item else '' }}</textarea>
+    </div>
+    
+    <div class="form-group">
+        <label for="content">新闻内容</label>
+        <textarea id="content" name="content" rows="15">{{ news_item.content if news_item else '' }}</textarea>
+    </div>
+    
+    <div class="form-group">
+        <label for="image">图片地址</label>
+        <input type="text" id="image" name="image" value="{{ news_item.image if news_item else '' }}" placeholder="/static/images/news.jpg">
+    </div>
+    
+    <button type="submit" class="btn btn-primary">{{ '保存修改' if news_item else '添加新闻' }}</button>
+</form>
+{% endblock %}

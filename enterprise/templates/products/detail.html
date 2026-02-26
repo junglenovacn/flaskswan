@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - 产品中心{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>产品详情</h1>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="container">
+        <div class="product-detail">
+            <div class="product-gallery">
+                <img src="{{ product.image or url_for('static', filename='images/product.svg') }}" alt="{{ product.name }}">
+            </div>
+            <div class="product-info-detail">
+                <span class="product-category">{{ product.category_name }}</span>
+                <h1>{{ product.name }}</h1>
+                <p class="product-price-large">¥{{ "%.2f"|format(product.price) }}</p>
+                <div class="product-description">
+                    <h3>产品简介</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+                <div class="product-actions">
+                    <a href="{{ url_for('contact.index') }}" class="btn btn-primary">咨询产品</a>
+                    <a href="{{ url_for('products.index') }}" class="btn btn-outline">返回列表</a>
+                </div>
+            </div>
+        </div>
+        
+        {% if product.content %}
+        <div class="product-content">
+            <h2>详细介绍</h2>
+            <div class="page-html-content">
+                {{ product.content|safe }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

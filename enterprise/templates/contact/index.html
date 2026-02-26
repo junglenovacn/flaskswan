@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}联系我们{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>联系我们</h1>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-info">
+                <div class="page-html-content">
+                    {{ page.content|safe if page }}
+                </div>
+            </div>
+            
+            <div class="contact-form-section">
+                <h2>在线留言</h2>
+                <p>如有任何问题或合作意向，请填写以下表单，我们会尽快与您联系。</p>
+                
+                <form method="post" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">姓名 *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">电话</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">公司名称</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content">留言内容 *</label>
+                        <textarea id="content" name="content" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">提交留言</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

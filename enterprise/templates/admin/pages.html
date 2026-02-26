@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+
+{% block title %}页面管理{% endblock %}
+
+{% block content %}
+<div class="page-header-admin">
+    <h1 class="page-title">页面管理</h1>
+</div>
+
+{% if pages %}
+<div class="table-container">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>标识</th>
+                <th>标题</th>
+                <th>更新时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for page in pages %}
+            <tr>
+                <td>{{ page.id }}</td>
+                <td>{{ page.slug }}</td>
+                <td>{{ page.title }}</td>
+                <td>{{ page.updated }}</td>
+                <td>
+                    <a href="{{ url_for('admin.page_edit', slug=page.slug) }}" class="btn btn-sm btn-primary">编辑</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>暂无页面</p>
+</div>
+{% endif %}
+{% endblock %}

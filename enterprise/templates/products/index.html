@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}产品中心{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>产品中心</h1>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="container">
+        <div class="layout-sidebar">
+            <aside class="sidebar">
+                <h3>产品分类</h3>
+                <ul class="category-list">
+                    <li><a href="{{ url_for('products.index') }}" class="{% if not current_category %}active{% endif %}">全部产品</a></li>
+                    {% for cat in categories %}
+                    <li><a href="{{ url_for('products.category', category_id=cat.id) }}" class="{% if current_category and current_category.id == cat.id %}active{% endif %}">{{ cat.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </aside>
+            
+            <div class="main-content">
+                {% if current_category %}
+                <h2>{{ current_category.name }}</h2>
+                {% endif %}
+                
+                <div class="products-grid">
+                    {% for product in products %}
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="{{ product.image or url_for('static', filename='images/product.svg') }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">{{ product.category_name }}</span>
+                            <h3><a href="{{ url_for('products.detail', id=product.id) }}">{{ product.name }}</a></h3>
+                            <p class="product-desc">{{ product.description }}</p>
+                            <p class="product-price">¥{{ "%.2f"|format(product.price) }}</p>
+                            <a href="{{ url_for('products.detail', id=product.id) }}" class="btn btn-sm">查看详情</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="empty-message">暂无产品</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}企业网站{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('home.index') }}">
+                    <h1>企业名称</h1>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="{{ url_for('home.index') }}" class="{% if request.endpoint == 'home.index' %}active{% endif %}">首页</a>
+                <a href="{{ url_for('about.index') }}" class="{% if request.endpoint == 'about.index' %}active{% endif %}">关于我们</a>
+                <a href="{{ url_for('products.index') }}" class="{% if request.blueprint == 'products' %}active{% endif %}">产品中心</a>
+                <a href="{{ url_for('news.index') }}" class="{% if request.blueprint == 'news' %}active{% endif %}">新闻动态</a>
+                <a href="{{ url_for('contact.index') }}" class="{% if request.endpoint == 'contact.index' %}active{% endif %}">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>我们是一家专注于为客户提供优质产品和服务的公司。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <p>电话：400-888-8888</p>
+                    <p>邮箱：contact@company.com</p>
+                    <p>地址：北京市朝阳区科技园区100号</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <p><a href="{{ url_for('home.index') }}">首页</a></p>
+                    <p><a href="{{ url_for('products.index') }}">产品中心</a></p>
+                    <p><a href="{{ url_for('contact.index') }}">联系我们</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 企业名称 版权所有 | <a href="{{ url_for('admin.login') }}">后台管理</a></p>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

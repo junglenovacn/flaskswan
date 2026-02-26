@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect fill="#f0f0f0" width="400" height="300"/>
+  <rect fill="#e0e0e0" x="20" y="60" width="160" height="180" rx="4"/>
+  <circle fill="#c0c0c0" cx="100" cy="110" r="30"/>
+  <rect fill="#c0c0c0" x="70" y="145" width="60" height="80" rx="4"/>
+  <rect fill="#c0c0c0" x="200" y="80" width="180" height="12" rx="2"/>
+  <rect fill="#d0d0d0" x="200" y="105" width="160" height="8" rx="2"/>
+  <rect fill="#d0d0d0" x="200" y="125" width="170" height="8" rx="2"/>
+  <rect fill="#d0d0d0" x="200" y="145" width="150" height="8" rx="2"/>
+  <rect fill="#d0d0d0" x="200" y="165" width="165" height="8" rx="2"/>
+  <rect fill="#d0d0d0" x="200" y="185" width="140" height="8" rx="2"/>
+  <text x="200" y="250" font-family="Arial" font-size="14" fill="#999" text-anchor="middle">关于我们</text>
+</svg>
