@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - {{ config.site_name if config else '企业网站' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="{{ url_for('main.index') }}">{{ config.site_name if config else '企业网站' }}</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('main.index') }}">首页</a></li>
+                <li><a href="{{ url_for('main.products') }}">产品中心</a></li>
+                <li><a href="{{ url_for('main.news') }}">新闻动态</a></li>
+                <li><a href="{{ url_for('main.about') }}">关于我们</a></li>
+                <li><a href="{{ url_for('main.contact') }}">联系我们</a></li>
+                {% if g.user %}
+                    {% if g.user.is_admin %}
+                    <li><a href="{{ url_for('admin.dashboard') }}">后台管理</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('auth.logout') }}">退出登录</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('auth.login') }}">登录</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>{{ config.site_name if config else '企业网站' }}</strong></p>
+                {% if config %}
+                    <p>地址：{{ config.address }}</p>
+                    <p>电话：{{ config.phone }}</p>
+                    <p>邮箱：{{ config.email }}</p>
+                {% endif %}
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024 {{ config.site_name if config else '企业网站' }}. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

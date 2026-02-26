@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ article.title }}</h1>
+    <nav class="breadcrumb">
+        <a href="{{ url_for('main.news') }}">新闻动态</a> &gt; {{ article.title }}
+    </nav>
+</div>
+
+<article class="article-detail">
+    <div class="article-meta">
+        <span>发布时间：{{ article.created.strftime('%Y-%m-%d %H:%M') }}</span>
+        {% if article.author %}
+        <span>作者：{{ article.author }}</span>
+        {% endif %}
+    </div>
+    <div class="article-content">
+        {{ article.content if article.content else '暂无内容' }}
+    </div>
+    <div class="article-footer">
+        <a href="{{ url_for('main.news') }}" class="btn btn-outline">返回新闻列表</a>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - 后台管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>后台管理</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">仪表盘</a>
+                <a href="{{ url_for('admin.products') }}" class="{% if 'admin.product' in request.endpoint %}active{% endif %}">产品管理</a>
+                <a href="{{ url_for('admin.news') }}" class="{% if 'admin.news' in request.endpoint %}active{% endif %}">新闻管理</a>
+                <a href="{{ url_for('admin.contacts') }}" class="{% if request.endpoint == 'admin.contacts' %}active{% endif %}">留言管理</a>
+                <a href="{{ url_for('admin.users') }}" class="{% if 'admin.user' in request.endpoint %}active{% endif %}">用户管理</a>
+                <a href="{{ url_for('admin.settings') }}" class="{% if request.endpoint == 'admin.settings' %}active{% endif %}">网站设置</a>
+                <a href="{{ url_for('main.index') }}">前台首页</a>
+                <a href="{{ url_for('auth.logout') }}">退出登录</a>
+            </nav>
+        </aside>
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1>{% block page_title %}{% endblock %}</h1>
+                <div class="user-info">
+                    欢迎，{{ g.user.username }}
+                </div>
+            </header>
+            <div class="admin-content">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for message in messages %}
+                                <div class="flash-message">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

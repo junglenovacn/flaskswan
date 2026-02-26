@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}关于我们{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>关于我们</h1>
+</div>
+
+<div class="about-content">
+    <div class="about-section">
+        <h2>公司简介</h2>
+        <p>{{ config.about_content if config and config.about_content else '暂无公司介绍' }}</p>
+    </div>
+
+    <div class="about-section">
+        <h2>联系方式</h2>
+        <div class="contact-info">
+            {% if config %}
+            <p><strong>公司名称：</strong>{{ config.site_name }}</p>
+            <p><strong>地址：</strong>{{ config.address }}</p>
+            <p><strong>电话：</strong>{{ config.phone }}</p>
+            <p><strong>邮箱：</strong>{{ config.email }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

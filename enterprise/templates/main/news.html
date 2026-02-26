@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}新闻动态{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>新闻动态</h1>
+</div>
+
+<div class="news-list-full">
+    {% for article in news_list %}
+    <div class="news-item-full">
+        <div class="news-date-box">
+            <span class="day">{{ article.created.strftime('%d') }}</span>
+            <span class="month">{{ article.created.strftime('%Y-%m') }}</span>
+        </div>
+        <div class="news-content">
+            <h3><a href="{{ url_for('main.news_detail', id=article.id) }}">{{ article.title }}</a></h3>
+            <p>{{ article.content[:200] if article.content else '' }}...</p>
+            {% if article.author %}
+            <span class="news-author">作者：{{ article.author }}</span>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <p class="empty-message">暂无新闻</p>
+    {% endfor %}
+</div>
+{% endblock %}

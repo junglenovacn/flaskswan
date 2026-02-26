@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% block title %}网站设置{% endblock %}
+{% block page_title %}网站设置{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="post" class="admin-form">
+        <div class="form-group">
+            <label for="site_name">网站名称</label>
+            <input type="text" id="site_name" name="site_name" value="{{ config.site_name if config else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="site_desc">网站描述</label>
+            <input type="text" id="site_desc" name="site_desc" value="{{ config.site_desc if config else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="address">公司地址</label>
+            <input type="text" id="address" name="address" value="{{ config.address if config else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="phone">联系电话</label>
+            <input type="text" id="phone" name="phone" value="{{ config.phone if config else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="email">联系邮箱</label>
+            <input type="email" id="email" name="email" value="{{ config.email if config else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="about_content">关于我们</label>
+            <textarea id="about_content" name="about_content" rows="6">{{ config.about_content if config else '' }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存设置</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

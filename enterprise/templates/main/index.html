@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}首页{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>欢迎来到{{ config.site_name if config else '企业网站' }}</h1>
+    <p>{{ config.site_desc if config else '专业的企业解决方案提供商' }}</p>
+    <a href="{{ url_for('main.products') }}" class="btn btn-primary">查看产品</a>
+</div>
+
+<section class="section">
+    <h2>产品展示</h2>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image">
+                {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="product-placeholder">暂无图片</div>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description[:100] if product.description else '' }}...</p>
+                <p class="price">¥{{ product.price if product.price else '面议' }}</p>
+                <a href="{{ url_for('main.product_detail', id=product.id) }}" class="btn btn-sm">查看详情</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="section-footer">
+        <a href="{{ url_for('main.products') }}" class="btn btn-outline">查看更多产品</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>新闻动态</h2>
+    <div class="news-list">
+        {% for article in news_list %}
+        <div class="news-item">
+            <span class="news-date">{{ article.created.strftime('%Y-%m-%d') }}</span>
+            <a href="{{ url_for('main.news_detail', id=article.id) }}">{{ article.title }}</a>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="section-footer">
+        <a href="{{ url_for('main.news') }}" class="btn btn-outline">查看更多新闻</a>
+    </div>
+</section>
+{% endblock %}
