@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}联系我们 - {% endblock %}
+
+{% block content %}
+<!-- 面包屑导航 -->
+<div class="breadcrumb">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">首页</a></li>
+                <li class="breadcrumb-item active">联系我们</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <h1 class="text-center section-title">联系我们</h1>
+        
+        <div class="row">
+            <!-- 联系信息 -->
+            <div class="col-lg-5 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">联系方式</h4>
+                        
+                        {% if company %}
+                        <div class="mb-4">
+                            <h6><i class="bi bi-building text-primary"></i> 公司名称</h6>
+                            <p class="text-muted">{{ company.name }}</p>
+                        </div>
+                        
+                        {% if company.address %}
+                        <div class="mb-4">
+                            <h6><i class="bi bi-geo-alt text-primary"></i> 公司地址</h6>
+                            <p class="text-muted">{{ company.address }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        {% if company.phone %}
+                        <div class="mb-4">
+                            <h6><i class="bi bi-telephone text-primary"></i> 联系电话</h6>
+                            <p class="text-muted">{{ company.phone }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        {% if company.email %}
+                        <div class="mb-4">
+                            <h6><i class="bi bi-envelope text-primary"></i> 电子邮箱</h6>
+                            <p class="text-muted">{{ company.email }}</p>
+                        </div>
+                        {% endif %}
+                        {% endif %}
+                        
+                        <hr>
+                        
+                        <h6>关注我们</h6>
+                        <div class="d-flex gap-3 mt-3">
+                            <a href="#" class="btn btn-outline-primary rounded-circle" style="width: 40px; height: 40px;">
+                                <i class="bi bi-wechat"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-primary rounded-circle" style="width: 40px; height: 40px;">
+                                <i class="bi bi-sina-weibo"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-primary rounded-circle" style="width: 40px; height: 40px;">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 留言表单 -->
+            <div class="col-lg-7 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">在线留言</h4>
+                        
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+                        
+                        <form method="POST" action="{{ url_for('main.contact') }}">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">您的姓名 <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">联系电话</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">电子邮箱</label>
+                                    <input type="email" class="form-control" id="email" name="email">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="company" class="form-label">公司名称</label>
+                                    <input type="text" class="form-control" id="company" name="company">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="content" class="form-label">留言内容 <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="content" name="content" rows="5" required></textarea>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-send"></i> 提交留言
+                                </button>
+                            </div>
+                            
+                            <p class="text-muted mt-3 mb-0">
+                                <small><span class="text-danger">*</span> 为必填项</small>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 页面内容 -->
+        {% if page and page.content %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        {{ page.content | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,204 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}{{ '编辑新闻' if news else '添加新闻' }}{% endblock %}
+{% block page_title %}{{ '编辑新闻' if news else '添加新闻' }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .editor-toolbar {
+        border: 1px solid #dee2e6;
+        border-bottom: none;
+        border-radius: 0.375rem 0.375rem 0 0;
+        padding: 0.5rem;
+        background: #f8f9fa;
+    }
+    .editor-toolbar button {
+        border: 1px solid transparent;
+        background: transparent;
+        padding: 0.25rem 0.5rem;
+        margin-right: 0.25rem;
+        border-radius: 0.25rem;
+        cursor: pointer;
+    }
+    .editor-toolbar button:hover {
+        background: #e9ecef;
+        border-color: #dee2e6;
+    }
+    .rich-editor {
+        border: 1px solid #dee2e6;
+        border-radius: 0 0 0.375rem 0.375rem;
+        min-height: 300px;
+        padding: 1rem;
+        outline: none;
+    }
+    .rich-editor:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data"
+              action="{{ url_for('admin.news_edit', id=news.id) if news else url_for('admin.news_create') }}">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">新闻标题 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="title" name="title" 
+                               value="{{ news.title if news else '' }}" required>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">新闻分类</label>
+                        <select class="form-select" id="category_id" name="category_id">
+                            <option value="">-- 选择分类 --</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}" {% if news and news.category_id == category.id %}selected{% endif %}>
+                                {{ category.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="summary" class="form-label">新闻摘要</label>
+                <textarea class="form-control" id="summary" name="summary" rows="2">{{ news.summary if news else '' }}</textarea>
+                <div class="form-text">简要描述新闻内容，如不填写将自动截取正文内容</div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">新闻内容 <span class="text-danger">*</span></label>
+                <div class="editor-toolbar">
+                    <button type="button" onclick="formatText('b')" title="加粗"><i class="bi bi-type-bold"></i></button>
+                    <button type="button" onclick="formatText('i')" title="斜体"><i class="bi bi-type-italic"></i></button>
+                    <button type="button" onclick="formatText('u')" title="下划线"><i class="bi bi-type-underline"></i></button>
+                    <button type="button" onclick="formatText('h2')" title="标题2"><i class="bi bi-type-h2"></i></button>
+                    <button type="button" onclick="formatText('h3')" title="标题3"><i class="bi bi-type-h3"></i></button>
+                    <button type="button" onclick="formatText('p')" title="段落"><i class="bi bi-paragraph"></i></button>
+                    <button type="button" onclick="insertList('ul')" title="无序列表"><i class="bi bi-list-ul"></i></button>
+                    <button type="button" onclick="insertList('ol')" title="有序列表"><i class="bi bi-list-ol"></i></button>
+                    <button type="button" onclick="insertLink()" title="插入链接"><i class="bi bi-link-45deg"></i></button>
+                    <button type="button" onclick="insertImage()" title="插入图片"><i class="bi bi-image"></i></button>
+                </div>
+                <div id="editor" class="rich-editor" contenteditable="true">{{ news.content | safe if news else '' }}</div>
+                <textarea id="content" name="content" style="display: none;"></textarea>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="author" class="form-label">作者</label>
+                        <input type="text" class="form-control" id="author" name="author" 
+                               value="{{ news.author if news else '' }}">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="cover_image" class="form-label">封面图片</label>
+                        <input type="file" class="form-control" id="cover_image" name="cover_image" accept="image/*">
+                        {% if news and news.cover_image %}
+                        <div class="mt-2">
+                            <img src="{{ url_for('static', filename=news.cover_image) }}" alt="" style="max-height: 100px;">
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label d-block">发布状态</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="is_published" name="is_published" value="1"
+                                   {% if not news or news.is_published %}checked{% endif %}>
+                            <label class="form-check-label" for="is_published">立即发布</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary" onclick="return prepareSubmit()">保存</button>
+                <a href="{{ url_for('admin.news_list') }}" class="btn btn-secondary">返回</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function formatText(tag) {
+        const editor = document.getElementById('editor');
+        editor.focus();
+        
+        const selection = window.getSelection();
+        if (selection.rangeCount > 0) {
+            const range = selection.getRangeAt(0);
+            const selectedText = range.toString();
+            
+            if (selectedText) {
+                let html = '';
+                if (tag === 'b' || tag === 'i' || tag === 'u') {
+                    html = `<${tag}>${selectedText}</${tag}>`;
+                } else if (tag === 'h2' || tag === 'h3' || tag === 'p') {
+                    html = `<${tag}>${selectedText}</${tag}>`;
+                }
+                
+                document.execCommand('insertHTML', false, html);
+            }
+        }
+    }
+    
+    function insertList(type) {
+        const editor = document.getElementById('editor');
+        editor.focus();
+        
+        const selection = window.getSelection();
+        if (selection.rangeCount > 0) {
+            const range = selection.getRangeAt(0);
+            const selectedText = range.toString();
+            
+            if (selectedText) {
+                const items = selectedText.split('\n').filter(item => item.trim());
+                const listItems = items.map(item => `<li>${item}</li>`).join('');
+                const html = `<${type}>${listItems}</${type}>`;
+                document.execCommand('insertHTML', false, html);
+            } else {
+                const html = `<${type}><li>列表项</li></${type}><br>`;
+                document.execCommand('insertHTML', false, html);
+            }
+        }
+    }
+    
+    function insertLink() {
+        const url = prompt('请输入链接地址:', 'https://');
+        if (url) {
+            const text = prompt('请输入链接文字:', '点击这里');
+            if (text) {
+                const html = `<a href="${url}" target="_blank">${text}</a>`;
+                document.execCommand('insertHTML', false, html);
+            }
+        }
+    }
+    
+    function insertImage() {
+        const url = prompt('请输入图片地址:', 'https://');
+        if (url) {
+            const html = `<img src="${url}" alt="图片" style="max-width: 100%;"><br>`;
+            document.execCommand('insertHTML', false, html);
+        }
+    }
+    
+    function prepareSubmit() {
+        const editor = document.getElementById('editor');
+        const content = document.getElementById('content');
+        content.value = editor.innerHTML;
+        return true;
+    }
+</script>
+{% endblock %}

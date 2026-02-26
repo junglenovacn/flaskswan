@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - 后台管理</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --sidebar-width: 250px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .sidebar-brand {
+            padding: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-nav li {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .sidebar-nav a {
+            display: block;
+            padding: 15px 20px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .sidebar-nav i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        .topbar {
+            background: white;
+            padding: 15px 20px;
+            margin: -20px -20px 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-stats {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .card-stats .card-body {
+            padding: 20px;
+        }
+        
+        .card-stats .icon {
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+        
+        .table-actions .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .badge-status {
+            padding: 0.5em 0.75em;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-speedometer2"></i> 后台管理
+        </div>
+        <ul class="sidebar-nav">
+            <li>
+                <a href="{{ url_for('admin.index') }}" class="{% if request.endpoint == 'admin.index' %}active{% endif %}">
+                    <i class="bi bi-house"></i> 首页
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.company') }}" class="{% if request.endpoint == 'admin.company' %}active{% endif %}">
+                    <i class="bi bi-building"></i> 公司信息
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.banner_list') }}" class="{% if request.endpoint.startswith('admin.banner') %}active{% endif %}">
+                    <i class="bi bi-images"></i> 轮播图管理
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.news_list') }}" class="{% if request.endpoint.startswith('admin.news') %}active{% endif %}">
+                    <i class="bi bi-newspaper"></i> 新闻管理
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.product_list') }}" class="{% if request.endpoint.startswith('admin.product') %}active{% endif %}">
+                    <i class="bi bi-box"></i> 产品管理
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.service_list') }}" class="{% if request.endpoint.startswith('admin.service') %}active{% endif %}">
+                    <i class="bi bi-tools"></i> 服务管理
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.page_list') }}" class="{% if request.endpoint.startswith('admin.page') %}active{% endif %}">
+                    <i class="bi bi-file-earmark-text"></i> 页面管理
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.message_list') }}" class="{% if request.endpoint.startswith('admin.message') %}active{% endif %}">
+                    <i class="bi bi-envelope"></i> 留言管理
+                </a>
+            </li>
+            <li class="mt-4 pt-4 border-top border-secondary">
+                <a href="{{ url_for('index') }}" target="_blank">
+                    <i class="bi bi-box-arrow-up-right"></i> 查看网站
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('auth.change_password') }}">
+                    <i class="bi bi-key"></i> 修改密码
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('auth.logout') }}">
+                    <i class="bi bi-box-arrow-right"></i> 退出登录
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="topbar">
+            <h5 class="mb-0">{% block page_title %}{% endblock %}</h5>
+            <div>
+                <span class="text-muted">欢迎，{{ g.user.username }}</span>
+            </div>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

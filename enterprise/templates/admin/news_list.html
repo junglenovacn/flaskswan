@@ -1,0 +1,81 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}新闻管理{% endblock %}
+{% block page_title %}新闻管理{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">新闻列表</h5>
+        <a href="{{ url_for('admin.news_create') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg"></i> 添加新闻
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if news_items %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>封面</th>
+                        <th>标题</th>
+                        <th>分类</th>
+                        <th>作者</th>
+                        <th>浏览量</th>
+                        <th>状态</th>
+                        <th>发布时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for news in news_items %}
+                    <tr>
+                        <td>{{ news.id }}</td>
+                        <td>
+                            {% if news.cover_image %}
+                            <img src="{{ url_for('static', filename=news.cover_image) }}" alt="" style="width: 60px; height: 40px; object-fit: cover;">
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ news.title }}</td>
+                        <td>{{ news.category_name or '-' }}</td>
+                        <td>{{ news.author or '-' }}</td>
+                        <td>{{ news.views }}</td>
+                        <td>
+                            {% if news.is_published %}
+                            <span class="badge bg-success badge-status">已发布</span>
+                            {% else %}
+                            <span class="badge bg-secondary badge-status">草稿</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ news.created.strftime('%Y-%m-%d') }}</td>
+                        <td class="table-actions">
+                            <a href="{{ url_for('main.news_detail', id=news.id) }}" target="_blank" class="btn btn-info btn-sm" title="预览">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ url_for('admin.news_edit', id=news.id) }}" class="btn btn-warning btn-sm" title="编辑">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="POST" action="{{ url_for('admin.news_delete', id=news.id) }}" class="d-inline" onsubmit="return confirm('确定要删除这条新闻吗？');">
+                                <button type="submit" class="btn btn-danger btn-sm" title="删除">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="mt-3 text-muted">暂无新闻</p>
+            <a href="{{ url_for('admin.news_create') }}" class="btn btn-primary">添加新闻</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

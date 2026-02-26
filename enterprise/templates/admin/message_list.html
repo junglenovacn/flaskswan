@@ -1,0 +1,135 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}留言管理{% endblock %}
+{% block page_title %}留言管理{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">留言列表</h5>
+    </div>
+    <div class="card-body p-0">
+        {% if messages %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>姓名</th>
+                        <th>联系方式</th>
+                        <th>公司名称</th>
+                        <th>留言内容</th>
+                        <th>状态</th>
+                        <th>时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for message in messages %}
+                    <tr class="{% if not message.is_read %}table-warning{% endif %}">
+                        <td>{{ message.id }}</td>
+                        <td>{{ message.name }}</td>
+                        <td>
+                            {% if message.phone %}<i class="bi bi-telephone"></i> {{ message.phone }}<br>{% endif %}
+                            {% if message.email %}<i class="bi bi-envelope"></i> {{ message.email }}{% endif %}
+                        </td>
+                        <td>{{ message.company or '-' }}</td>
+                        <td>
+                            <span title="{{ message.content }}">{{ message.content[:50] }}...</span>
+                            {% if message.reply %}
+                            <br><small class="text-success"><i class="bi bi-reply"></i> 已回复</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if message.is_read %}
+                            <span class="badge bg-success">已读</span>
+                            {% else %}
+                            <span class="badge bg-warning">未读</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ message.created.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="table-actions">
+                            <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#messageModal{{ message.id }}" title="查看/回复">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <form method="POST" action="{{ url_for('admin.message_delete', id=message.id) }}" class="d-inline" onsubmit="return confirm('确定要删除这条留言吗？');">
+                                <button type="submit" class="btn btn-danger btn-sm" title="删除">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="mt-3 text-muted">暂无留言</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 留言详情弹窗 -->
+{% for message in messages %}
+<div class="modal fade" id="messageModal{{ message.id }}" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">留言详情</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>姓名：</strong>{{ message.name }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>时间：</strong>{{ message.created.strftime('%Y-%m-%d %H:%M') }}
+                    </div>
+                </div>
+                {% if message.phone %}
+                <div class="mb-3">
+                    <strong>电话：</strong>{{ message.phone }}
+                </div>
+                {% endif %}
+                {% if message.email %}
+                <div class="mb-3">
+                    <strong>邮箱：</strong>{{ message.email }}
+                </div>
+                {% endif %}
+                {% if message.company %}
+                <div class="mb-3">
+                    <strong>公司：</strong>{{ message.company }}
+                </div>
+                {% endif %}
+                <div class="mb-3">
+                    <strong>留言内容：</strong>
+                    <div class="p-3 bg-light rounded mt-2">{{ message.content }}</div>
+                </div>
+                
+                {% if message.reply %}
+                <div class="mb-3">
+                    <strong>回复内容：</strong>
+                    <div class="p-3 bg-success text-white rounded mt-2">{{ message.reply }}</div>
+                    <small class="text-muted">回复时间：{{ message.replied_at.strftime('%Y-%m-%d %H:%M') if message.replied_at else '' }}</small>
+                </div>
+                {% endif %}
+                
+                <hr>
+                
+                <form method="POST" action="{{ url_for('admin.message_reply', id=message.id) }}">
+                    <div class="mb-3">
+                        <label for="reply{{ message.id }}" class="form-label">回复留言</label>
+                        <textarea class="form-control" id="reply{{ message.id }}" name="reply" rows="3" placeholder="输入回复内容...">{{ message.reply if message.reply else '' }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">发送回复</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

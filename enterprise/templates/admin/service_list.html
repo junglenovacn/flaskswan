@@ -1,0 +1,68 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}服务管理{% endblock %}
+{% block page_title %}服务管理{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">服务列表</h5>
+        <a href="{{ url_for('admin.service_create') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg"></i> 添加服务
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if services %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>图标</th>
+                        <th>名称</th>
+                        <th>简介</th>
+                        <th>排序</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services %}
+                    <tr>
+                        <td>{{ service.id }}</td>
+                        <td><i class="bi bi-{{ service.icon or 'gear' }}"></i></td>
+                        <td>{{ service.name }}</td>
+                        <td>{{ service.summary[:50] if service.summary else service.content[:50] }}...</td>
+                        <td>{{ service.sort_order }}</td>
+                        <td>
+                            {% if service.is_published %}
+                            <span class="badge bg-success badge-status">已发布</span>
+                            {% else %}
+                            <span class="badge bg-secondary badge-status">下架</span>
+                            {% endif %}
+                        </td>
+                        <td class="table-actions">
+                            <a href="{{ url_for('admin.service_edit', id=service.id) }}" class="btn btn-warning btn-sm" title="编辑">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="POST" action="{{ url_for('admin.service_delete', id=service.id) }}" class="d-inline" onsubmit="return confirm('确定要删除这个服务吗？');">
+                                <button type="submit" class="btn btn-danger btn-sm" title="删除">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="mt-3 text-muted">暂无服务</p>
+            <a href="{{ url_for('admin.service_create') }}" class="btn btn-primary">添加服务</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

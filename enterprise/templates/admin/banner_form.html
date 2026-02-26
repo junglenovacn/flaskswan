@@ -1,0 +1,75 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}{{ '编辑轮播图' if banner else '添加轮播图' }}{% endblock %}
+{% block page_title %}{{ '编辑轮播图' if banner else '添加轮播图' }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data"
+              action="{{ url_for('admin.banner_edit', id=banner.id) if banner else url_for('admin.banner_create') }}">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">标题</label>
+                        <input type="text" class="form-control" id="title" name="title" 
+                               value="{{ banner.title if banner else '' }}">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="subtitle" class="form-label">副标题</label>
+                        <input type="text" class="form-control" id="subtitle" name="subtitle" 
+                               value="{{ banner.subtitle if banner else '' }}">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="link" class="form-label">链接地址</label>
+                <input type="url" class="form-control" id="link" name="link" 
+                       value="{{ banner.link if banner else '' }}" placeholder="例如：https://example.com/page">
+            </div>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label for="image" class="form-label">轮播图片 <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*" {% if not banner %}required{% endif %}>
+                        <div class="form-text">建议尺寸：1920x500像素</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="sort_order" class="form-label">排序</label>
+                        <input type="number" class="form-control" id="sort_order" name="sort_order"
+                               value="{{ banner.sort_order if banner else 0 }}">
+                    </div>
+                </div>
+            </div>
+            
+            {% if banner and banner.image %}
+            <div class="mb-3">
+                <label class="form-label">当前图片</label>
+                <div>
+                    <img src="{{ url_for('static', filename=banner.image) }}" alt="" class="img-fluid" style="max-height: 200px;">
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="is_published" name="is_published" value="1"
+                           {% if not banner or banner.is_published %}checked{% endif %}>
+                    <label class="form-check-label" for="is_published">显示</label>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="{{ url_for('admin.banner_list') }}" class="btn btn-secondary">返回</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
