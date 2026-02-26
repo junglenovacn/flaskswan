@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ news.title }} - {% endblock %}
+{% block description %}{{ news.summary or news.content[:150] }}{% endblock %}
+
+{% block content %}
+<!-- 面包屑导航 -->
+<div class="breadcrumb">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">首页</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('main.news_list') }}">新闻动态</a></li>
+                <li class="breadcrumb-item active">{{ news.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- 主内容 -->
+            <div class="col-lg-8">
+                <article>
+                    {% if news.cover_image %}
+                    <img src="{{ url_for('static', filename=news.cover_image) }}" class="img-fluid rounded mb-4 w-100" alt="{{ news.title }}" style="max-height: 400px; object-fit: cover;">
+                    {% endif %}
+                    
+                    <h1 class="mb-3">{{ news.title }}</h1>
+                    
+                    <div class="text-muted mb-4">
+                        <span class="me-3"><i class="bi bi-calendar"></i> {{ news.created.strftime('%Y-%m-%d %H:%M') }}</span>
+                        {% if news.category_name %}
+                        <span class="me-3"><i class="bi bi-folder"></i> {{ news.category_name }}</span>
+                        {% endif %}
+                        {% if news.author %}
+                        <span class="me-3"><i class="bi bi-person"></i> {{ news.author }}</span>
+                        {% endif %}
+                        <span><i class="bi bi-eye"></i> {{ news.views }} 次阅读</span>
+                    </div>
+                    
+                    <div class="content">
+                        {{ news.content | safe }}
+                    </div>
+                </article>
+                
+                <!-- 分享按钮 -->
+                <div class="mt-5 pt-4 border-top">
+                    <h5>分享这篇文章</h5>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-outline-primary" onclick="shareToWeibo()"><i class="bi bi-share"></i> 微博</button>
+                        <button class="btn btn-outline-success" onclick="shareToWechat()"><i class="bi bi-chat"></i> 微信</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 侧边栏 -->
+            <div class="col-lg-4">
+                <!-- 相关新闻 -->
+                {% if related_news %}
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">相关新闻</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        {% for item in related_news %}
+                        <a href="{{ url_for('main.news_detail', id=item.id) }}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ item.title }}</h6>
+                            </div>
+                            <small class="text-muted">{{ item.created.strftime('%Y-%m-%d') }}</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- 返回列表 -->
+                <div class="d-grid">
+                    <a href="{{ url_for('main.news_list') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left"></i> 返回新闻列表
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function shareToWeibo() {
+    var url = window.location.href;
+    var title = document.title;
+    window.open('http://service.weibo.com/share/share.php?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(title));
+}
+
+function shareToWechat() {
+    alert('请使用微信扫一扫功能分享本页面');
+}
+</script>
+{% endblock %}

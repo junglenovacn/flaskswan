@@ -1,0 +1,80 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}公司信息{% endblock %}
+{% block page_title %}公司信息管理{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('admin.company') }}" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">公司名称 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ company.name if company else '' }}" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="slogan" class="form-label">公司口号</label>
+                        <input type="text" class="form-control" id="slogan" name="slogan" value="{{ company.slogan if company else '' }}">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">公司简介</label>
+                <textarea class="form-control" id="description" name="description" rows="3">{{ company.description if company else '' }}</textarea>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="address" class="form-label">公司地址</label>
+                        <input type="text" class="form-control" id="address" name="address" value="{{ company.address if company else '' }}">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">联系电话</label>
+                        <input type="text" class="form-control" id="phone" name="phone" value="{{ company.phone if company else '' }}">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">电子邮箱</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ company.email if company else '' }}">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="icp" class="form-label">ICP备案号</label>
+                        <input type="text" class="form-control" id="icp" name="icp" value="{{ company.icp if company else '' }}" placeholder="例如：京ICP备12345678号">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="copyright" class="form-label">版权信息</label>
+                <input type="text" class="form-control" id="copyright" name="copyright" value="{{ company.copyright if company else '' }}" placeholder="例如：© 2024 公司名称 版权所有">
+            </div>
+            
+            <div class="mb-3">
+                <label for="logo" class="form-label">公司Logo</label>
+                <input type="file" class="form-control" id="logo" name="logo" accept="image/*">
+                {% if company and company.logo %}
+                <div class="mt-2">
+                    <img src="{{ url_for('static', filename=company.logo) }}" alt="当前Logo" style="max-height: 100px;">
+                    <p class="text-muted small mt-1">当前Logo</p>
+                </div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">保存修改</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
